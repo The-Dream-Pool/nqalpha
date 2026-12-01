@@ -3181,7 +3181,7 @@ var ob1=true; // Account created (always true if they're here)
 var ob2=!!profile.is_approved;
 var ob3=!!(profile.mnq_access||profile.mes_access||SESSION.hasCard);
 var ob4=!!(conn&&conn.connected);
-var obDone=ob1&&ob2&&ob3&&ob4;
+var obDone=(ob1&&ob2&&ob3&&ob4)||profile.account_mode==='prop';
 var obCount=(ob1?1:0)+(ob2?1:0)+(ob3?1:0)+(ob4?1:0);
 var obPct=Math.round(obCount/4*100);
 
@@ -3292,6 +3292,11 @@ h+='<div class="dash-grid" style="margin-bottom:20px">';
 h+='<div class="dash-card" style="position:relative;overflow:hidden">';
 h+='<div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),rgba(0,196,255,.2))"></div>';
 h+='<div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,196,255,.06),transparent 70%);pointer-events:none"></div>';
+if(conn.prop){var _tp=stats.total_pnl||0;
+h+='<div class="dc-label">PROP P&L \u00b7 ALL TIME</div>';
+h+='<div class="dc-val" style="color:'+(_tp>=0?'var(--green)':'var(--red)')+'">'+(_tp>=0?'+':'-')+fmtD(Math.abs(Math.round(_tp)))+'</div>';
+h+='<div class="dc-sub">'+(stats.total_trades||0)+' trades since you joined</div>';
+} else {
 h+='<div class="dc-label">ACCOUNT VALUE</div>';
 if(bal>0){
 h+='<div class="dc-val" style="color:var(--cyan);text-shadow:0 0 30px rgba(0,196,255,.15)">'+fmtD(Math.round(totalEquity))+'</div>';
@@ -3299,7 +3304,7 @@ h+='<div class="dc-sub">'+(uPnl!==0?'Open P&L: <span style="color:'+(uPnl>=0?'va
 } else {
 h+='<div class="dc-val" style="color:var(--muted);font-size:20px">—</div>';
 h+='<div class="dc-sub">Connect to see balance</div>';
-}
+}}
 h+='</div>';
 
 // 2. Your P&L This Month
@@ -5597,9 +5602,11 @@ async function renderAdminContent(){
         h+='<div style="font-family:var(--mono);font-size:10px;color:var(--muted)">'+connectedInvestors.length+' connected / '+allApproved.length+' approved</div>';
         h+='</div>';
         h+='<div class="table-wrap"><table><thead><tr><th>Investor</th><th>Mode</th><th>Contracts</th><th>Today</th><th>This Week</th><th>This Month</th><th>All Time</th><th>Trades</th><th>Win Rate</th><th>Open</th></tr></thead><tbody>';
-        allApproved.sort(function(a,b){var aConn=a.is_connected?1:0;var bConn=b.is_connected?1:0;if(aConn!==bConn)return bConn-aConn;return ((b.stats||{}).today_pnl||0)-((a.stats||{}).today_pnl||0);});
+        allApproved.sort(function(a,b){var aConn=(a.is_connected||a.prop)?1:0;var bConn=(b.is_connected||b.prop)?1:0;if(aConn!==bConn)return bConn-aConn;return ((b.stats||{}).today_pnl||0)-((a.stats||{}).today_pnl||0);});
         allApproved.forEach(function(inv){
           var s=inv.stats||{};
+          var _pp=inv.prop||null;
+          if(_pp){s={today_pnl:_pp.today_pnl,week_pnl:_pp.week_pnl,month_pnl:_pp.month_pnl,total_pnl:_pp.total_pnl,total_trades:_pp.trades,win_rate:_pp.win_rate,open_positions:0};}
           var todayPnl=s.today_pnl||0;
           var weekPnl=s.week_pnl||0;
           var monthPnl=s.month_pnl||0;
@@ -5609,13 +5616,15 @@ async function renderAdminContent(){
           var openP=s.open_positions||0;
           var isConn=inv.is_connected;
           var isLive=inv.use_live;
-          var pos=(inv.fixed_contracts||1)+'ct';
+          var pos=_pp?(_pp.contracts+'ct'):(inv.fixed_contracts||1)+'ct';
 
-          var rowOpacity=isConn?'':'opacity:.45;';
+          var rowOpacity=(isConn||_pp)?'':'opacity:.45;';
           h+='<tr style="'+rowOpacity+'">';
-          h+='<td style="color:var(--white);font-weight:600">'+(inv.name||inv.email.split('@')[0])+'</td>';
+          h+='<td style="color:var(--white);font-weight:600">'+(inv.name||inv.email.split('@')[0])+(_pp?'<div style="font-family:var(--mono);font-size:9px;font-weight:400;color:var(--muted);margin-top:2px">'+(_pp.strategies||[]).join(' + ')+'</div>':'')+'</td>';
           h+='<td>';
-          if(isConn){
+          if(_pp){
+            h+='<span style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;background:rgba(0,232,162,.08);color:var(--green);white-space:nowrap">PROP FIRM</span>';
+          } else if(isConn){
             if(isLive) h+='<span style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;background:rgba(255,68,102,.08);color:var(--red)">LIVE</span>';
             else h+='<span style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;background:rgba(240,192,64,.08);color:var(--gold)">DEMO</span>';
           } else {
