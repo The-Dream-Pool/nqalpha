@@ -1572,6 +1572,16 @@ html.has-bb #homePage nav:not(.x-nav),html.has-bb #optionsPage nav:not(.x-nav){t
 @media(max-width:560px){#nqBrandbar{height:40px!important}#nqBrandbar .bb-tab{padding:0 13px!important}#nqBrandbar .bb-name{font-size:12px!important;letter-spacing:1.4px!important}#nqBrandbar .bb-sub{font-size:9px!important;letter-spacing:2px!important}html.has-bb .x-nav{top:52px!important}}
 #optionsPage .opt-foot{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:640px){#optionsPage .opt-foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+
+.op-price{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.op-now{font-family:'Archivo','Outfit',sans-serif;font-weight:900;font-stretch:110%;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.02em;background:linear-gradient(100deg,#D9FF9E,var(--opt) 45%,var(--opt2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.op-full{font-family:'Archivo','Outfit',sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);color:#F2F6F8}
+.op-full.op-strike{font-size:20px;color:#7F939D;text-decoration:line-through;text-decoration-color:rgba(255,102,128,.8);text-decoration-thickness:2px}
+.op-unit{font-family:var(--mono);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#9FB2BA}
+.op-badge{flex-basis:100%;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--opt)}
+.op-badge i{width:7px;height:7px;border-radius:50%;background:var(--opt);box-shadow:0 0 10px var(--opt);animation:pulse 1.8s ease-in-out infinite}
+.op-note{flex-basis:100%;font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#7F939D}
+.op-compact{margin:18px 0 4px}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 @media(prefers-reduced-motion:reduce){.opt-viz *,.opt-pat-viz *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 </style>
@@ -7613,7 +7623,7 @@ new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
 </script>
 <script id="nq-options-js">
 // ═══════════ NQ ALPHA OPTIONS · second product line (self-hosted software, no login) ═══════════
-var OPT_PRICE='';    // e.g. '$2,500' — blank shows "Pricing on your call"
+var OPT_PRICE='$2,500', OPT_FOUNDING='$1,250', OPT_FOUNDING_N=10;   // founding price for the first OPT_FOUNDING_N licenses (set OPT_FOUNDING='' to end it)
 var OPT_TOS_URL='';   // paste the Terms of Service link here when it's ready
 var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
 var OPT_TITLE='NQ Alpha Options — Automated Options Trading Software & Chart Pattern Bot',NQ_FUT_TITLE=document.title;
@@ -7673,6 +7683,11 @@ function buildOptApply(){
   h+='</div></div>';
   document.getElementById('optApplyPage').innerHTML=h;
 }
+function optPriceBlock(compact){
+  var full='<span class="op-full'+(OPT_FOUNDING?' op-strike':'')+'">'+OPT_PRICE+'</span>';
+  return '<div class="op-price'+(compact?' op-compact':'')+'">'+(OPT_FOUNDING?'<span class="op-now">'+OPT_FOUNDING+'</span>':'')+full+'<span class="op-unit">one-time license</span>'+
+    (OPT_FOUNDING?'<div class="op-badge"><i></i>50% off · first '+OPT_FOUNDING_N+' licenses only</div>':'<div class="op-note">No monthly fee</div>')+'</div>';
+}
 function optChapter(num,kicker,title,sub,id){
   return '<section class="x-chapter" id="'+id+'"><div class="x-wrap"><header class="x-chead"><div class="x-cnum"><span>'+num+'</span></div><div class="x-ctext"><div class="x-kicker">'+kicker+'</div><h2 class="x-h2">'+title+'</h2>'+(sub?'<p class="x-sub">'+sub+'</p>':'')+'</div></header>';
 }
@@ -7688,7 +7703,7 @@ function buildOptions(){
   h+='<h1 class="x-h1">Pattern<br class="opt-mbr"> Spotted.<span>Automated Execution.</span></h1>';
   h+='<p class="x-lede">Most traders buy the breakout. This buys before it, getting you in at a better price with more room to profit. It scans your watchlist, grades every setup and buys calls at support, automatically. You own the software, you control the account, and we never touch either.</p>';
   h+='<div class="x-ctas"><button class="btn-opt" data-apply="1">Request Access</button><button class="btn-ghost" data-to="o-how">How it works ↓</button></div>';
-  var tk=[['4','Bullish patterns'],['Daily + 4H','Charts'],['A–D','Setup grades'],['$427,511','Hypothetical backtest net · Simulated'],['2.53','Profit factor · Simulated'],['One-time','License'],['Practice mode','Before you go live'],['Your server','Your keys · Your money']];
+  var tk=[['4','Bullish patterns'],['Daily + 4H','Charts'],['A–D','Setup grades'],['$991,766','Hypothetical backtest net · Simulated'],['3.38','Profit factor · Simulated'],['1-on-1','Setup call'],['Practice mode','Before you go live'],['Your server','Your keys · Your money']];
   var tkr=tk.map(function(i){return '<span class="x-tk"><b>'+i[0]+'</b><i>'+i[1]+'</i></span>';}).join('<span class="x-tk-sep">◆</span>');
   h+='</div></div><div class="x-ticker opt-ticker"><div class="x-tk-track">'+tkr+'<span class="x-tk-sep">◆</span>'+tkr+'<span class="x-tk-sep">◆</span></div></div></section>';
   // 01 how it works (same animated engine as futures, options colors)
@@ -7720,24 +7735,24 @@ function buildOptions(){
       '<div class="opt-pat-k">'+p[1]+'</div><div class="opt-card-t">'+p[0]+'</div><div class="opt-card-d">'+p[2]+'</div></div>';});
   h+='</div></div></section>';
   // 03 results
-  h+=optChapter('03','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily setup since January 2023, run through the same rules the software uses today.','o-results');
-  h+='<div class="opt-stats"><div class="opt-stat"><div class="l">Hypothetical net</div><div class="v g">$427,511</div><div class="s">622 trades · $1,000 each</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v">2.53</div><div class="s">gross wins ÷ gross losses</div></div><div class="opt-stat"><div class="l">Win rate</div><div class="v">34%</div><div class="s">small losses, large winners</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r">−$16,713</div><div class="s">peak to trough</div></div></div>';
-  h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Win rate</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
-  [['Bull Pennant',206,'36%','$158,653','2.8'],['Bull Flag',165,'30%','$124,358','2.5'],['Falling Wedge',160,'37%','$86,260','2.2'],['Ascending Triangle',91,'32%','$58,241','2.5']].forEach(function(r){
+  h+=optChapter('03','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily and 4-hour setup since November 2022, run through the same rules the software uses today.','o-results');
+  h+='<div class="opt-stats"><div class="opt-stat"><div class="l">Hypothetical net</div><div class="v g">$991,766</div><div class="s">917 trades · $1,000 each</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v">3.38</div><div class="s">gross wins ÷ gross losses</div></div><div class="opt-stat"><div class="l">Avg win vs avg loss</div><div class="v">9.4×</div><div class="s">$5,822 avg win · $618 avg loss</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r">−$31,593</div><div class="s">peak to trough</div></div></div>';
+  h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Avg win ÷ avg loss</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
+  [['Ascending Triangle · 4H',146,'11.9×','$371,819','7.0'],['Bull Pennant Breakout · 4H',271,'8.9×','$327,191','3.5'],['Bull Flag · Daily',255,'5.1×','$147,309','2.0'],['20-Day High Breakout · 4H',245,'15.0×','$145,446','2.8']].forEach(function(r){
     h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="g">'+r[3]+'</td><td>'+r[4]+'</td></tr>';});
-  h+='</tbody></table><div class="opt-note">About two in three trades lose a small, capped amount; a minority of winners produce most of the profit. Expect losing streaks.</div></div>';
-  h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily setups only, Jan 2023 – Nov 2026, $1,000 per trade, max 15 open positions, D-grade setups skipped. Simulated results do not guarantee future results.</div>';
+  h+='</tbody></table><div class="opt-note">Losses are small and capped; a minority of big winners produce most of the profit. Expect losing streaks.</div></div>';
+  h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily and 4-hour setups, Nov 2022 – Dec 2026, $1,000 per trade, up to 25 open positions (15 four-hour, 10 daily). Simulated results do not guarantee future results.</div>';
   h+='</div></section>';
   // 04 what you get (open list + promise)
   h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','Automated options trading software you install on your own server: a TradingView pattern scanner, a call-options bot and a live dashboard.','o-get');
   h+='<div class="opt-get2"><div class="og-list">';
   [['Screener','All four patterns, graded and alerted on your own TradingView.'],['Options bot','Fully automatic, running on your own cloud server.'],['Dashboard','Live positions, P&amp;L and one-click close.'],['Practice mode','Watch it trade on paper before you ever go live.'],['One-on-one setup','We walk you through every step and stay on to keep it running.']].forEach(function(r,i){
     h+='<div class="og-row"><div class="og-n">0'+(i+1)+'</div><div><b>'+r[0]+'.</b> '+r[1]+'</div></div>';});
-  h+='</div><div class="og-promise opt-card"><div class="x-kicker">The promise</div><div class="og-big">Your keys.<br>Your server.<br><em>Your money.</em></div><p class="opt-card-d">We never log in to your broker, hold your keys or move your funds. One-time license, no monthly fee.</p></div></div>';
+  h+='</div><div class="og-promise opt-card"><div class="x-kicker">The promise</div><div class="og-big">Your keys.<br>Your server.<br><em>Your money.</em></div><p class="opt-card-d">We never log in to your broker, hold your keys or move your funds.</p></div></div>';
   h+='</div></section>';
   // 05 access (split: pitch + what happens next)
   h+='<section class="x-chapter" id="o-access"><div class="x-wrap"><div class="opt-acc2">';
-  h+='<div class="opt-card oa-l"><div class="x-kicker">Access · By application</div><h2 class="x-h2">We’re selective.<br><em>On purpose.</em></h2><p class="x-sub">Every license comes with one-on-one setup, so we keep the number small. Apply and we’ll reach out if it’s a fit.</p><button class="btn-opt opt-acc-btn" data-apply="1">Request Access →</button><div class="oa-fine">Takes under a minute · Never touches your funds</div></div>';
+  h+='<div class="opt-card oa-l"><div class="x-kicker">Access · By application</div><h2 class="x-h2">We’re selective.<br><em>On purpose.</em></h2><p class="x-sub">Every license comes with one-on-one setup, so we keep the number small. Apply and we’ll reach out if it’s a fit. Pricing is covered on your call.</p><button class="btn-opt opt-acc-btn" data-apply="1">Request Access →</button><div class="oa-fine">Takes under a minute · Never touches your funds</div></div>';
   h+='<div class="opt-card oa-r"><div class="x-kicker" style="margin-bottom:6px">After you apply</div>';
   [['Application reviewed','We read every one personally.'],['Intro call','Within 24 hours if it’s a fit.'],['Guided setup','Running in practice mode that week.'],['You go live','On your terms, in your account.']].forEach(function(r,i){
     h+='<div class="oa-step"><div class="oa-n">0'+(i+1)+'</div><div><div class="oa-t">'+r[0]+'</div><div class="opt-card-d">'+r[1]+'</div></div></div>';});
