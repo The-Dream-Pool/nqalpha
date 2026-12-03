@@ -7599,9 +7599,10 @@ new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
 var OPT_PRICE='';    // e.g. '$2,500' — blank shows "Pricing on your call"
 var OPT_TOS_URL='';   // paste the Terms of Service link here when it's ready
 var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
-var OPT_TITLE='NQ Alpha Options — Automated Chart-Pattern Options Software',NQ_FUT_TITLE=document.title;
-function goOptions(){buildOptions();showPage('optionsPage');try{history.replaceState({page:'optionsPage'},'',location.pathname+'#options');}catch(e){}}
-function goFutures(){buildHome();showPage('homePage');}
+var OPT_TITLE='NQ Alpha Options — Automated Options Trading Software & Chart Pattern Bot',NQ_FUT_TITLE=document.title;
+function optOnOwnPage(){return /^\/options(\/|$)/.test(location.pathname);}
+function goOptions(){if(!optOnOwnPage()&&location.protocol!=='file:'){location.href='/options/';return;}buildOptions();showPage('optionsPage');try{history.replaceState({page:'optionsPage'},'',optOnOwnPage()?'/options/':location.pathname+'#options');}catch(e){}}
+function goFutures(){if(optOnOwnPage()){location.href='/';return;}buildHome();showPage('homePage');}
 (function(){
   // brand switcher bar (fixed, sits above both product lines; hidden on login/portal/admin)
   function mount(){
@@ -7711,7 +7712,7 @@ function buildOptions(){
   h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily setups only, Jan 2023 – Nov 2026, $1,000 per trade, max 15 open positions, D-grade setups skipped. Simulated results do not guarantee future results.</div>';
   h+='</div></section>';
   // 04 what you get (open list + promise)
-  h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','','o-get');
+  h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','Automated options trading software you install on your own server: a TradingView pattern scanner, a call-options bot and a live dashboard.','o-get');
   h+='<div class="opt-get2"><div class="og-list">';
   [['Screener','All four patterns, graded and alerted on your own TradingView.'],['Options bot','Fully automatic, running on your own cloud server.'],['Dashboard','Live positions, P&amp;L and one-click close.'],['Practice mode','Watch it trade on paper before you ever go live.'],['One-on-one setup','We walk you through every step and stay on to keep it running.']].forEach(function(r,i){
     h+='<div class="og-row"><div class="og-n">0'+(i+1)+'</div><div><b>'+r[0]+'.</b> '+r[1]+'</div></div>';});
@@ -7742,7 +7743,7 @@ function buildOptions(){
 }
 
 (function(){
-  function route(){if(location.hash==='#options'){goOptions();}else if(location.hash==='#optApply'){buildOptions();goOptApply();}}
+  function route(){if(optOnOwnPage()){if(location.hash==='#optApply'){buildOptions();goOptApply();}else{goOptions();try{history.replaceState({page:'optionsPage'},'','/options/');}catch(e){}}return;}if(location.hash==='#options'){goOptions();}else if(location.hash==='#optApply'){buildOptions();goOptApply();}}
   if(document.readyState==='complete')route();else addEventListener('load',route);
   addEventListener('popstate',function(e){var pg=(e.state&&e.state.page)||'';if(pg==='optionsPage'||location.hash==='#options'){buildOptions();showPage('optionsPage',true);}else if(pg==='optApplyPage'){buildOptApply();showPage('optApplyPage',true);}});
 })();
