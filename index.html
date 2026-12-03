@@ -1550,6 +1550,15 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
 #homePage .x-ctas .btn-primary,#optionsPage .x-ctas .btn-opt{border-radius:12px!important}
 #optionsPage .x-ctas .btn-ghost{border-radius:999px!important}
 .opt-mbr{display:none}@media(max-width:640px){.opt-mbr{display:inline}}
+
+/* bigger hero buttons on laptop/desktop (both product lines) */
+@media(min-width:901px){
+  #homePage .x-ctas .btn-primary,#optionsPage .x-ctas .btn-opt{padding:20px 44px!important;font-size:16.5px!important}
+  #homePage .x-ctas .btn-ghost,#optionsPage .x-ctas .btn-ghost{padding:20px 32px!important;font-size:13px!important}
+  #homePage .x-ctas,#optionsPage .x-ctas{gap:14px!important}
+}
+#homePage .x-nav .x-brand::after{content:'FUTURES';font-family:var(--mono);font-size:9px;letter-spacing:2.6px;color:#00E8A2;margin-left:2px;align-self:center}
+@media(max-width:640px){#homePage .x-nav .x-brand::after{font-size:8px;letter-spacing:2px}}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 @media(prefers-reduced-motion:reduce){.opt-viz *,.opt-pat-viz *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 </style>
