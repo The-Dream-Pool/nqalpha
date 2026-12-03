@@ -1476,6 +1476,60 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
   .opt-hero-canvas{filter:hue-rotate(-52deg) saturate(1.3) brightness(1.35)}
 }
 #optionsPage .x-tk-sep{color:var(--opt)!important}
+
+/* flow layout (futures-style: fewer boxes) */
+.opt-flow{margin-top:44px;border-radius:22px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(165deg,rgba(14,22,17,.6),rgba(4,8,6,.5));padding:28px 30px 34px}
+.of-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:2.4px;color:#9FB2BA;margin-bottom:34px}
+.of-dot{width:7px;height:7px;border-radius:50%;background:var(--opt);box-shadow:0 0 10px var(--opt)}
+.of-pill{margin-left:auto;border:1px solid rgba(182,243,106,.3);border-radius:999px;padding:5px 12px;color:var(--opt);letter-spacing:1.2px;font-size:9.5px}
+.of-row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+.of-row::before{content:'';position:absolute;top:21px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,rgba(182,243,106,.5),rgba(63,233,196,.35))}
+.of-step{text-align:center;position:relative}
+.of-n{width:44px;height:44px;margin:0 auto 18px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--opt);background:#07100a;border:1px solid rgba(182,243,106,.35);box-shadow:0 0 18px rgba(182,243,106,.12)}
+.of-step:first-child .of-n{background:linear-gradient(135deg,var(--opt),var(--opt2));color:#06110A;border:none}
+.of-t{font-family:'Archivo','Outfit',sans-serif;font-weight:800;font-size:18px;color:#F2F6F8;margin-bottom:8px}
+.of-d{font-size:13.5px;line-height:1.65;color:#8FA3AC;max-width:270px;margin:0 auto}
+.opt-pat{padding:0 4px}
+.opt-open{margin-top:8px}.opt-open .opt-tbl th{border-bottom-color:rgba(182,243,106,.18)}
+.opt-get2{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;margin-top:40px}
+.og-row{display:flex;gap:22px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15.5px;line-height:1.65;color:#8FA3AC}
+.og-row:first-child{border-top:1px solid rgba(255,255,255,.06)}
+.og-row b{color:#F2F6F8;font-weight:700}
+.og-n{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;color:var(--opt);min-width:28px}
+.og-promise{position:relative;text-align:left}
+.og-orb{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:26px;background:radial-gradient(circle,rgba(182,243,106,.14),transparent 70%);border:1px solid rgba(182,243,106,.18);box-shadow:0 0 0 18px rgba(182,243,106,.03),0 0 0 36px rgba(182,243,106,.02)}
+.og-orb .logo-dot{width:48px!important;height:48px!important;border-radius:12px!important}
+.og-big{font-family:'Archivo','Outfit',sans-serif;font-weight:800;font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.02em;color:#F2F6F8;margin:12px 0 16px}
+.og-big em{font-style:normal;background:linear-gradient(100deg,var(--opt),var(--opt2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#optionsPage .og-orb .logo-dot{animation:none!important}
+@media(max-width:900px){.of-row{grid-template-columns:1fr 1fr;row-gap:30px}.of-row::before{display:none}.opt-get2{grid-template-columns:1fr;gap:40px}}
+@media(max-width:640px){
+  .opt-flow{padding:22px 18px}.of-pill{display:none}
+  .of-row{grid-template-columns:1fr;gap:0}
+  .of-step{display:grid;grid-template-columns:44px 1fr;column-gap:16px;text-align:left;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .of-step:last-child{border-bottom:none}
+  .of-n{grid-row:span 2;margin:0}.of-d{margin:0;max-width:none}.of-t{font-size:17px;margin-bottom:4px}
+  .opt-pat{display:grid;grid-template-columns:118px 1fr;column-gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .opt-pat:last-child{border-bottom:none}
+  .opt-pat-viz{grid-row:span 3;margin:0!important;padding:8px 6px 4px;border-radius:10px}
+  .opt-pat .opt-card-t{font-size:17px;margin-bottom:6px}.opt-pat .opt-card-d{font-size:13.5px}
+  .opt-pat-k{margin-bottom:4px}
+  .opt-pats{gap:0!important;margin-top:28px}
+  .og-row{font-size:14.5px;gap:16px}.og-orb{width:76px;height:76px}.og-orb .logo-dot{width:38px!important;height:38px!important}
+}
+
+#optionsPage .x-eng-tag i{background:var(--opt);box-shadow:0 0 0 4px rgba(182,243,106,.14)}
+#optionsPage .x-eng-live{color:#DDF8C0;border-color:rgba(182,243,106,.25);background:rgba(182,243,106,.05)}
+#optionsPage .x-flow-fill{background:linear-gradient(90deg,rgba(182,243,106,.15),var(--opt))}
+#optionsPage .x-flow-dot{background:linear-gradient(90deg,transparent,#EFFFD9)}
+#optionsPage .x-node.on .x-node-ic{color:#06110A;background:linear-gradient(180deg,#D4FF9A,var(--opt));border-color:rgba(212,255,154,.9)}
+#optionsPage .x-node.on .x-node-n{color:var(--opt)}
+#optionsPage .x-node.on .x-node-chip{color:#E6FBCB;border-color:rgba(182,243,106,.32);background:rgba(182,243,106,.08)}
+#optionsPage .x-node.done .x-node-ic{color:var(--opt);border-color:rgba(182,243,106,.35)}
+#optionsPage .x-node.done .x-node-n{color:#8DBF4F}
+#optionsPage .x-eng-ms{color:var(--opt)}
+.og-promise.opt-card{padding:clamp(28px,3.4vw,44px)!important;background:radial-gradient(420px 260px at 90% 0%,rgba(182,243,106,.14),transparent),linear-gradient(165deg,rgba(16,26,20,.8),rgba(5,9,8,.66))!important}
+@media(max-width:900px){#optionsPage .x-flow-fill{background:linear-gradient(180deg,rgba(182,243,106,.15),var(--opt))}}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 #optionsPage .opt-foot{margin-top:clamp(200px,24vw,340px)!important}
 #optionsPage .x-h1{white-space:normal;font-size:clamp(36px,4.3vw,64px)}
@@ -7585,20 +7639,20 @@ function buildOptions(){
   var tk=[['4','Bullish patterns'],['Daily + 4H','Charts'],['A–D','Setup grades'],['$427,511','Hypothetical backtest net · Simulated'],['2.53','Profit factor · Simulated'],['One-time','License'],['Practice mode','Before you go live'],['Your server','Your keys · Your money']];
   var tkr=tk.map(function(i){return '<span class="x-tk"><b>'+i[0]+'</b><i>'+i[1]+'</i></span>';}).join('<span class="x-tk-sep">◆</span>');
   h+='</div></div><div class="x-ticker opt-ticker"><div class="x-tk-track">'+tkr+'<span class="x-tk-sep">◆</span>'+tkr+'<span class="x-tk-sep">◆</span></div></div></section>';
-  // 01 how it works
+  // 01 how it works (same animated engine as futures, options colors)
   h+=optChapter('01','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
-  h+='<div class="opt-steps">';
-  var stepViz=[
-   '<svg viewBox="0 0 200 70" class="opt-viz"><g class="sc-bars">'+[14,26,18,34,22,40,16,30,24,44,20,36,28,46,18,32].map(function(v,i){return '<rect x="'+(6+i*12)+'" y="'+(62-v)+'" width="7" height="'+v+'" rx="1.5" style="animation-delay:'+(i*0.12).toFixed(2)+'s"/>';}).join('')+'</g><rect class="sc-line" x="0" y="4" width="2" height="62"/></svg>',
-   '<svg viewBox="0 0 200 70" class="opt-viz">'+['A','B','C','D'].map(function(g,i){return '<g class="gr gr'+i+'"><rect x="'+(10+i*47)+'" y="12" width="38" height="46" rx="10"/><text x="'+(29+i*47)+'" y="43">'+g+'</text></g>';}).join('')+'<line class="gr-x" x1="152" y1="20" x2="184" y2="50"/></svg>',
-   '<svg viewBox="0 0 200 70" class="opt-viz"><path class="bz" d="M0 46 L200 46"/><path class="pp" pathLength="100" d="M4 10 L30 30 L46 22 L72 44 L92 30 L118 46 L146 24 L162 30 L196 6"/><circle class="dot" cx="118" cy="46" r="4"/><circle class="ring" cx="118" cy="46" r="4"/></svg>',
-   '<svg viewBox="0 0 200 70" class="opt-viz"><path class="pp" pathLength="100" d="M4 60 L30 48 L48 52 L76 34 L96 40 L124 22 L142 28 L170 10 L196 14"/><path class="tr" pathLength="100" d="M4 66 L48 66 L48 58 L96 58 L96 46 L142 46 L142 34 L196 34"/></svg>'];
-  [['Screen','Your watchlist is scanned around the clock on the daily and 4-hour charts. Proprietary detection logic throws out sloppy, low-quality structures and only flags clean continuation patterns.'],
-   ['Grade','Every setup is scored by a multi-factor quality model that weighs the stock, the pattern itself and the broader market. Each one gets a letter grade, and the weakest setups never get traded.'],
-   ['Buy at support','No chasing breakouts. The bot waits for price to pull back to confirmed support, then picks and buys a call contract automatically, sized to your settings.'],
-   ['Manage','Every position gets its own risk management for its pattern: stops, profit targets and trailing exits all run automatically. You can override any trade from your dashboard in one click.']].forEach(function(s,i){
-    h+='<div class="opt-card opt-step"><div class="opt-step-n">0'+(i+1)+'</div><div class="opt-card-t">'+s[0]+'</div><div class="opt-card-d">'+s[1]+'</div></div>';});
-  h+='</div></div></section>';
+  var OIC={scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 13l2-3 2 2 2-4"/></svg>',
+    grade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+    buy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M4 7l5 6 4-3 7 6"/><circle cx="13" cy="10" r="1.6" fill="currentColor"/></svg>',
+    manage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'};
+  var ON=[['scan','01','Screen','Your watchlist is scanned around the clock on the daily and 4-hour charts. Only clean continuation patterns get flagged.','Daily + 4H'],
+          ['grade','02','Grade','Every setup is scored by a multi-factor quality model and given a letter grade. The weakest never get traded.','A–D grades'],
+          ['buy','03','Buy at support','No chasing breakouts. The bot waits for price to pull back to confirmed support, then buys a call automatically.','Calls · auto'],
+          ['manage','04','Manage','Stops, targets and trailing exits run automatically for each pattern. Close any trade from your dashboard in one click.','Hands-free']];
+  h+='<div class="x-eng opt-eng" style="margin-top:44px"><div class="x-eng-top"><div class="x-eng-tag"><i></i>Pattern to position</div><div class="x-eng-live">Fully automatic · runs on your server</div></div><div class="x-flow"><div class="x-flow-rail"><div class="x-flow-fill"></div><div class="x-flow-dot"></div></div>';
+  ON.forEach(function(n){h+='<div class="x-node"><div class="x-node-ic">'+OIC[n[0]]+'</div><div class="x-node-n">STEP '+n[1]+'</div><h4>'+n[2]+'</h4><p>'+n[3]+'</p><div class="x-node-chip">'+n[4]+'</div></div>';});
+  h+='</div><p class="x-eng-note">Watch every decision live on <span class="x-eng-ms">your own dashboard</span></p></div>';
+  h+='</div></section>';
   // 02 patterns
   h+=optChapter('02','The setups','Four patterns.<br><em>One rule.</em>','Every setup is bought at support, before the breakout. Each pattern has its own stop and exit.','o-patterns');
   h+='<div class="opt-pats">';
@@ -7610,7 +7664,7 @@ function buildOptions(){
     'M15 15 L35 50 L60 40 L80 67 L100 58 L125 84 L150 55 L162 62 L192 22','M10 13 L140 72','M20 44 L140 90',125,84,['Buy · near apex','Stop · follows line']],
    ['Ascending Triangle','Compression','A flat line of resistance on top with a rising line of higher lows underneath, pinching price upward.',
     'M10 95 L30 25 L50 70 L75 25 L95 55 L120 25 L140 40 L160 25 L170 32 L192 6','M25 25 L165 25','M35 75 L150 37',140,40,['Buy · higher low','Exit · measured move']]].forEach(function(p,i){
-    h+='<div class="opt-card opt-pat" style="--d:'+(i*0.35)+'s"><div class="opt-pat-viz"><svg viewBox="0 0 200 110"><defs><linearGradient id="og'+i+'" x1="0" x2="1"><stop offset="0" stop-color="#B6F36A"/><stop offset="1" stop-color="#3FE9C4"/></linearGradient></defs><path class="rs" d="'+p[4]+'"/><path class="ss" d="'+p[5]+'"/><path class="pp" pathLength="100" stroke="url(#og'+i+')" d="'+p[3]+'"/><circle class="dot" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><circle class="ring" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><text class="lbl" x="'+(p[6]+8)+'" y="'+(p[7]+16)+'">BUY</text></svg></div>'+
+    h+='<div class="opt-pat" style="--d:'+(i*0.35)+'s"><div class="opt-pat-viz"><svg viewBox="0 0 200 110"><defs><linearGradient id="og'+i+'" x1="0" x2="1"><stop offset="0" stop-color="#B6F36A"/><stop offset="1" stop-color="#3FE9C4"/></linearGradient></defs><path class="rs" d="'+p[4]+'"/><path class="ss" d="'+p[5]+'"/><path class="pp" pathLength="100" stroke="url(#og'+i+')" d="'+p[3]+'"/><circle class="dot" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><circle class="ring" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><text class="lbl" x="'+(p[6]+8)+'" y="'+(p[7]+16)+'">BUY</text></svg></div>'+
       '<div class="opt-pat-k">'+p[1]+'</div><div class="opt-card-t">'+p[0]+'</div><div class="opt-card-d">'+p[2]+'</div></div>';});
   h+='</div></div></section>';
   // 03 results
@@ -7622,17 +7676,13 @@ function buildOptions(){
   h+='</tbody></table><div class="opt-note">About two in three trades lose a small, capped amount; a minority of winners produce most of the profit. Expect losing streaks.</div></div>';
   h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily setups only, Jan 2023 – Nov 2026, $1,000 per trade, max 15 open positions, D-grade setups skipped. Simulated results do not guarantee future results.</div>';
   h+='</div></section>';
-  // 04 what you get (bento)
+  // 04 what you get (open list + promise)
   h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','','o-get');
-  h+='<div class="opt-bento">'+
-   '<div class="opt-card ob-big"><div class="x-kicker">The promise</div><div class="ob-bt">Your keys.<br>Your server.<br>Your money.</div><div class="opt-card-d">We never log in to your broker, hold your keys or move your funds.</div></div>'+
-   '<div class="opt-card"><div class="opt-card-t">Screener</div><div class="opt-card-d">Four patterns, graded and alerted.</div></div>'+
-   '<div class="opt-card"><div class="opt-card-t">Options bot</div><div class="opt-card-d">Fully automatic, on your own server.</div></div>'+
-   '<div class="opt-card"><div class="opt-card-t">Dashboard</div><div class="opt-card-d">Live P&amp;L and one-click close.</div></div>'+
-   '<div class="opt-card"><div class="opt-card-t">Practice mode</div><div class="opt-card-d">Watch it trade before you go live.</div></div>'+
-   '<div class="opt-card ob-w"><div class="opt-card-t">One-on-one setup</div><div class="opt-card-d">We walk you through every step and stay on to keep it running smoothly.</div></div>'+
-   '<div class="opt-card ob-w ob-lic"><div><div class="x-kicker">License</div><div class="ob-lt">'+(OPT_PRICE?OPT_PRICE+' one-time.':'One-time. No monthly fee.')+'</div></div><button class="btn-opt" data-apply="1">Apply for Access</button></div>'+
-   '</div></div></section>';
+  h+='<div class="opt-get2"><div class="og-list">';
+  [['Screener','All four patterns, graded and alerted on your own TradingView.'],['Options bot','Fully automatic, running on your own cloud server.'],['Dashboard','Live positions, P&amp;L and one-click close.'],['Practice mode','Watch it trade on paper before you ever go live.'],['One-on-one setup','We walk you through every step and stay on to keep it running.']].forEach(function(r,i){
+    h+='<div class="og-row"><div class="og-n">0'+(i+1)+'</div><div><b>'+r[0]+'.</b> '+r[1]+'</div></div>';});
+  h+='</div><div class="og-promise opt-card"><div class="x-kicker">The promise</div><div class="og-big">Your keys.<br>Your server.<br><em>Your money.</em></div><p class="opt-card-d">We never log in to your broker, hold your keys or move your funds. One-time license, no monthly fee.</p></div></div>';
+  h+='</div></section>';
   // 05 access (split: pitch + what happens next)
   h+='<section class="x-chapter" id="o-access"><div class="x-wrap"><div class="opt-acc2">';
   h+='<div class="opt-card oa-l"><div class="x-kicker">Access · By application</div><h2 class="x-h2">We’re selective.<br><em>On purpose.</em></h2><p class="x-sub">Every license comes with one-on-one setup, so we keep the number small. Apply and we’ll reach out if it’s a fit.</p><button class="btn-opt opt-acc-btn" data-apply="1">Apply for Access →</button><div class="oa-fine">Takes under a minute · Never touches your funds</div></div>';
@@ -7640,15 +7690,6 @@ function buildOptions(){
   [['Application reviewed','We read every one personally.'],['Intro call','Within 24 hours if it’s a fit.'],['Guided setup','Running in practice mode that week.'],['You go live','On your terms, in your account.']].forEach(function(r,i){
     h+='<div class="oa-step"><div class="oa-n">0'+(i+1)+'</div><div><div class="oa-t">'+r[0]+'</div><div class="opt-card-d">'+r[1]+'</div></div></div>';});
   h+='</div></div></div></section>';
-  // FAQ
-  h+='<section class="x-chapter"><div class="x-wrap"><div class="opt-faq">';
-  [['Do you trade my account?','No. NQ Alpha Options is software you own. It runs on your own server using API keys you create. We never connect to your brokerage, hold your keys or control your funds.'],
-   ['How is this different from NQ Alpha Futures?','Same company, different product. NQ Alpha Futures trades Micro Nasdaq futures. NQ Alpha Options finds chart patterns on stocks and trades call options, and you run it yourself.'],
-   ['How much money do I need?','It’s configurable. The backtest used $1,000 per trade with up to 15 positions open. Options can lose 100% of their value, so only trade money you can afford to lose.'],
-   ['Can I test it first?','Yes. The bot starts in practice mode and logs every trade it would take, until you decide to switch it on.'],
-   ['Is this financial advice?','No. The software applies the same fixed rules for every user and does not give personalized investment advice.']].forEach(function(q){
-    h+='<details class="x-qa"><summary>'+q[0]+'<span class="opt-plus">+</span></summary><div class="opt-qa-a">'+q[1]+'</div></details>';});
-  h+='</div></div></section>';
   // footer
   h+='<footer class="x-foot opt-foot"><div class="x-foot-mark"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></div><p>⚠ Hypothetical results · Not indicative of future results · Options involve substantial risk, including loss of the entire premium.</p><p class="m">NQ Alpha Options is self-directed software. NQ Alpha LLC is not a broker-dealer or investment adviser, does not provide personalized investment advice and never has access to customer accounts or funds.</p></footer>';
   h+='</div>';
@@ -7656,6 +7697,13 @@ function buildOptions(){
   [].forEach.call(pg.querySelectorAll('[data-to]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('data-to'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
   [].forEach.call(pg.querySelectorAll('[data-apply]'),function(b){b.addEventListener('click',function(e){e.preventDefault();goOptApply();});});
   var nav=pg.querySelector('.opt-nav');addEventListener('scroll',function(){if(pg.classList.contains('active'))nav.classList.toggle('x-scrolled',scrollY>30);},{passive:true});
+  (function(){var w=pg.querySelector('.opt-eng');if(!w)return;var flow=w.querySelector('.x-flow'),nodes=w.querySelectorAll('.x-node'),rail=w.querySelector('.x-flow-rail'),step=-1,timer=0,vis=false;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fitRail(){var ics=w.querySelectorAll('.x-node-ic');if(!ics.length)return;if(innerWidth>900){rail.style.top='';rail.style.bottom='';rail.style.height='';return;}var fr=flow.getBoundingClientRect(),a=ics[0].getBoundingClientRect(),b=ics[ics.length-1].getBoundingClientRect();rail.style.top=(a.top+a.height/2-fr.top)+'px';rail.style.height=((b.top+b.height/2)-(a.top+a.height/2))+'px';rail.style.bottom='auto';}
+    addEventListener('resize',fitRail);setTimeout(fitRail,60);setTimeout(fitRail,1200);
+    function set(i){step=i;for(var k=0;k<nodes.length;k++){nodes[k].classList.toggle('on',k===i);nodes[k].classList.toggle('done',k<i);}flow.style.setProperty('--p',i<0?0:i/(nodes.length-1));}
+    function tick(){if(!vis)return;var nx=step+1;if(nx>=nodes.length){timer=setTimeout(function(){set(-1);timer=setTimeout(tick,700);},2400);return;}set(nx);timer=setTimeout(tick,nx===nodes.length-1?1600:1250);}
+    if(reduce){set(3);}else if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;clearTimeout(timer);if(vis){fitRail();set(-1);timer=setTimeout(tick,350);}},{threshold:.35}).observe(flow);}else set(3);})();
   try{var cv=pg.querySelector('.opt-hero-canvas');if(cv&&window.NQHeroBG)setTimeout(function(){NQHeroBG(cv,3);},60);}catch(e){}
 }
 
