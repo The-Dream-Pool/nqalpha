@@ -1455,6 +1455,23 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
 .oa-n{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--opt);color:var(--opt);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(182,243,106,.15)}
 .oa-t{font-family:'Archivo','Outfit',sans-serif;font-weight:700;font-size:17px;color:#F2F6F8;margin-bottom:3px}
 @media(max-width:900px){.opt-acc2{grid-template-columns:1fr}}
+
+@media(max-width:640px){
+  .opt-pats{grid-template-columns:1fr!important}
+  .opt-pat-viz{margin:-4px -4px 16px}
+  .opt-nav{flex-wrap:nowrap!important;padding:8px 10px!important;gap:8px!important;align-items:center!important}
+  .opt-nav .x-navbtns{margin:0!important;width:auto!important;flex:0 0 auto}
+  .opt-nav .opt-btn-sm{padding:8px 11px!important;font-size:9px!important;letter-spacing:1px!important;white-space:nowrap}
+  .opt-nav .x-word{font-size:14px!important}.opt-nav .opt-word-sub{font-size:8px;letter-spacing:2px}
+  .opt-bento{grid-auto-rows:auto!important}.opt-bento .opt-card{min-height:0;padding:22px!important}
+  .ob-big{padding:28px!important}
+  .opt-tbl{font-size:11px}.opt-tbl th,.opt-tbl td{padding:10px 6px}
+  .opt-tbl th:nth-child(2),.opt-tbl td:nth-child(2){display:none}
+  .opt-foot{padding-left:20px!important;padding-right:20px!important}
+  .opt-acc-btn{width:100%;justify-content:center}.oa-l .opt-acc-btn{align-self:stretch}
+  .opt-stats{gap:10px}
+  #optApplyPage .login-box{width:100%}
+}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 #optionsPage .opt-foot{margin-top:clamp(200px,24vw,340px)!important}
 #optionsPage .x-h1{white-space:normal;font-size:clamp(36px,4.3vw,64px)}
