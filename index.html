@@ -1306,12 +1306,168 @@ body::after{z-index:-1;}
 @keyframes xMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style id="nq-options-css">
+/* ── NQ ALPHA OPTIONS: brand bar + product page ── */
+:root{--opt:#B6F36A;--opt2:#3FE9C4;}
+#nqBrandbar{position:fixed;top:0;left:0;right:0;z-index:300;height:34px;background:rgba(2,4,4,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);}
+#nqBrandbar .bb-inner{height:100%;display:flex;align-items:center;justify-content:center;}
+#nqBrandbar .bb-tab{height:100%;background:none;border:none;cursor:pointer;padding:0 20px;display:flex;align-items:center;gap:7px;border-bottom:2px solid transparent;opacity:.5;transition:opacity .2s,border-color .2s;}
+#nqBrandbar .bb-tab:hover{opacity:.85}
+#nqBrandbar .bb-name{font-family:'Archivo','Outfit',sans-serif;font-stretch:118%;font-weight:800;font-size:11.5px;letter-spacing:1.6px;color:#F2F6F8}
+#nqBrandbar .bb-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:2.4px;color:#7F939D}
+#nqBrandbar .bb-tab.on{opacity:1;border-bottom-color:#00E8A2}#nqBrandbar .bb-tab.on .bb-sub{color:#00E8A2}
+#nqBrandbar .bb-tab[data-k=optionsPage].on{border-bottom-color:var(--opt)}#nqBrandbar .bb-tab[data-k=optionsPage].on .bb-sub{color:var(--opt)}
+#nqBrandbar .bb-sep{width:1px;height:14px;background:rgba(255,255,255,.12)}
+html.has-bb .x-nav{top:48px!important}
+html.has-bb #homePage nav:not(.x-nav),html.has-bb #optionsPage nav:not(.x-nav){top:34px}
+html.has-bb body{padding-top:0}
+#optionsPage .logo-dot{filter:hue-rotate(-48deg) saturate(1.2);box-shadow:0 0 18px rgba(182,243,106,.25)!important}
+.opt-word-sub{font-family:var(--mono);font-size:9px;letter-spacing:2.6px;color:var(--opt);margin-left:2px;align-self:center}
+.opt-btn-sm{font-size:10px!important;padding:9px 16px!important;border-color:rgba(182,243,106,.4)!important;color:var(--opt)!important;letter-spacing:1.5px}
+.opt-btn-sm:hover{background:rgba(182,243,106,.08)!important}
+.opt-hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-3;filter:hue-rotate(-52deg) saturate(1.15) brightness(1.05)}
+.opt-eyebrow{color:#DDF8C0!important;border-color:rgba(182,243,106,.25)!important;background:rgba(182,243,106,.05)!important}
+.opt-eyebrow::before{background:var(--opt)!important;box-shadow:0 0 0 4px rgba(182,243,106,.15),0 0 14px var(--opt)!important}
+#optionsPage .x-h1 span{background:linear-gradient(100deg,#EFFFD9 0%,var(--opt) 38%,#7EE0A0 66%,var(--opt2) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+#optionsPage .x-kicker{color:var(--opt)}
+#optionsPage.x-home em,#optionsPage .x-h2 em{font-style:normal;background:linear-gradient(100deg,var(--opt),var(--opt2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#optionsPage .x-cnum::after{background:linear-gradient(180deg,rgba(182,243,106,.5),transparent)}
+#optionsPage .x-qa[open]{border-color:rgba(182,243,106,.28)}
+.btn-opt{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--opt),#7FE37A 55%,var(--opt2));border:none;color:#06110A;font-family:var(--font);font-weight:800;font-size:15px;padding:16px 38px;border-radius:12px;box-shadow:0 8px 30px rgba(182,243,106,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-opt:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(182,243,106,.3)}
+.btn-opt:disabled{opacity:.6;cursor:wait;transform:none}
+.opt-strip{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.06);background:rgba(2,5,4,.55);backdrop-filter:blur(10px)}
+.opt-strip span{padding:18px 26px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#7F939D;text-transform:uppercase;display:flex;align-items:baseline;gap:9px}
+.opt-strip b{font-family:'Archivo',sans-serif;font-stretch:115%;font-size:17px;letter-spacing:0;color:#F2F6F8;text-transform:none}
+.opt-card{border-radius:20px;background:linear-gradient(165deg,rgba(16,26,20,.72),rgba(5,9,8,.62));border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(12px);padding:26px;transition:border-color .3s,transform .3s}
+.opt-card:hover{border-color:rgba(182,243,106,.22)}
+.opt-steps,.opt-pats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.opt-step-n{font-family:var(--mono);font-size:11px;letter-spacing:2.5px;color:var(--opt);margin-bottom:16px}
+.opt-card-t{font-family:'Archivo','Outfit',sans-serif;font-stretch:104%;font-weight:800;font-size:19px;color:#F2F6F8;margin-bottom:10px;letter-spacing:-.01em}
+.opt-card-d{font-size:14px;line-height:1.7;color:#8FA3AC}
+.opt-pat-svg{width:72px;height:64px;margin-bottom:14px}.opt-pat-svg .pp{fill:none;stroke:var(--opt);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.opt-pat-svg .ps{fill:none;stroke:rgba(63,233,196,.65);stroke-width:1.4;stroke-dasharray:3 3}
+.opt-warn{margin:18px 0 0;border-radius:12px;border:1px solid rgba(240,192,64,.25);background:rgba(240,192,64,.05);padding:12px 16px;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:#C9D6DC}.opt-warn b{color:#F0C040}
+.opt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.opt-stat{border-radius:18px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(165deg,rgba(16,26,20,.72),rgba(5,9,8,.62));padding:22px}
+.opt-stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:#7F939D}
+.opt-stat .v{font-family:'Archivo',sans-serif;font-stretch:104%;font-weight:800;font-size:clamp(20px,1.8vw,26px);color:#F2F6F8;margin:10px 0 6px;letter-spacing:-.02em}
+.opt-stat .v.g,.opt-tbl .g{color:var(--opt)}.opt-stat .v.r{color:#FF6680}
+.opt-stat .s{font-size:12px;color:#7F939D}
+.opt-tblwrap{overflow-x:auto}
+.opt-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px}
+.opt-tbl th{text-align:left;font-weight:500;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#7F939D;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.opt-tbl td{padding:10px 12px;color:#C9D6DC;border-bottom:1px solid rgba(255,255,255,.04)}
+.opt-note{font-family:var(--mono);font-size:10.5px;color:#7F939D;margin-top:14px;line-height:1.7}
+.opt-get{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.opt-ul{margin:6px 0 0;padding-left:18px;color:#B4C4CB;font-size:14.5px;line-height:2}
+.opt-ul li::marker{color:var(--opt)}
+.opt-form{margin-top:44px;max-width:860px}
+.opt-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:20px}
+.opt-fgrid label{display:flex;flex-direction:column;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#7F939D}
+.opt-fgrid label.full{grid-column:1/-1}
+.opt-fgrid input,.opt-fgrid select,.opt-fgrid textarea{background:rgba(3,7,6,.7);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;color:#F2F6F8;font-family:var(--font);font-size:15px;letter-spacing:0;text-transform:none;outline:none;transition:border-color .2s}
+.opt-fgrid input:focus,.opt-fgrid select:focus,.opt-fgrid textarea:focus{border-color:rgba(182,243,106,.45)}
+.opt-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.opt-form-msg{margin-top:12px;font-size:13px;min-height:18px}.opt-form-msg.err{color:#FF6680}
+.opt-fine{font-family:var(--mono);font-size:9.5px;color:#5E717A;margin-top:10px;letter-spacing:.5px}
+.opt-done{text-align:center;padding:30px 10px}.opt-done-ic{width:54px;height:54px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#06110A;background:linear-gradient(135deg,var(--opt),var(--opt2))}
+.opt-faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.opt-plus{color:var(--opt);font-size:20px;font-weight:400;transition:transform .2s}.x-qa[open] .opt-plus{transform:rotate(45deg)}
+.opt-qa-a{padding:0 22px 20px;color:#9FB2BA;font-size:14.5px;line-height:1.75}
+.opt-foot{text-align:center;padding:90px 20px 60px}.opt-foot .x-foot-mark{justify-content:center;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.opt-foot p{font-family:var(--mono);font-size:10px;letter-spacing:.8px;color:#F0C040;line-height:1.9;max-width:760px;margin:0 auto 10px;text-transform:uppercase}.opt-foot p.m{color:#5E717A;text-transform:none}
+@media(max-width:900px){.opt-steps,.opt-pats,.opt-stats{grid-template-columns:1fr 1fr}.opt-get{grid-template-columns:1fr}.opt-nav .x-links{display:none}}
+@media(max-width:560px){.opt-steps,.opt-pats,.opt-stats,.opt-fgrid{grid-template-columns:1fr}#nqBrandbar .bb-tab{padding:0 12px}.opt-strip span{padding:12px 14px}}
+
+.opt-step,.opt-pat{display:flex;flex-direction:column}
+.opt-viz{width:100%;height:70px;margin-bottom:18px;overflow:visible}
+.opt-viz .sc-bars rect{fill:rgba(182,243,106,.14);animation:opScanBar 2s linear infinite}
+.opt-viz .sc-line{fill:var(--opt2);filter:drop-shadow(0 0 6px var(--opt2));animation:opScan 2s linear infinite}
+@keyframes opScan{0%{transform:translateX(0)}100%{transform:translateX(200px)}}
+@keyframes opScanBar{0%,8%{fill:rgba(182,243,106,.75)}30%,100%{fill:rgba(182,243,106,.14)}}
+.opt-viz .gr rect{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.08);stroke-width:1.2}
+.opt-viz .gr text{font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;text-anchor:middle;fill:#3d4b45}
+.opt-viz .gr0,.opt-viz .gr1,.opt-viz .gr2{animation:opGrade 4s ease-in-out infinite}
+.opt-viz .gr1{animation-delay:.35s}.opt-viz .gr2{animation-delay:.7s}
+@keyframes opGrade{0%,10%{opacity:.35}20%,80%{opacity:1}100%{opacity:.35}}
+.opt-viz .gr0 rect,.opt-viz .gr1 rect,.opt-viz .gr2 rect{stroke:rgba(182,243,106,.45);fill:rgba(182,243,106,.06)}
+.opt-viz .gr0 text,.opt-viz .gr1 text,.opt-viz .gr2 text{fill:var(--opt)}
+.opt-viz .gr3{opacity:.45}.opt-viz .gr-x{stroke:#FF6680;stroke-width:2;stroke-linecap:round;stroke-dasharray:50;animation:opStrike 4s ease-in-out infinite}
+@keyframes opStrike{0%,35%{stroke-dashoffset:50}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:50}}
+.opt-viz .bz{stroke:rgba(63,233,196,.55);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+.opt-viz .tr{fill:none;stroke:#FF6680;stroke-width:1.6;stroke-dasharray:100;opacity:.8;animation:opDraw 5s ease-out infinite .3s}
+.opt-viz .pp,.opt-pat-viz .pp{fill:none;stroke:var(--opt);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;filter:drop-shadow(0 0 6px rgba(182,243,106,.35));animation:opDraw 5s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes opDraw{0%{stroke-dashoffset:100;opacity:1}45%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.opt-viz .dot,.opt-pat-viz .dot{fill:var(--opt);opacity:0;animation:opDot 5s ease-out infinite;animation-delay:var(--d,0s)}
+.opt-viz .ring,.opt-pat-viz .ring{fill:none;stroke:var(--opt);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:opRing 5s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes opDot{0%,30%{opacity:0}33%,88%{opacity:1}100%{opacity:0}}
+@keyframes opRing{0%,31%{opacity:0;transform:scale(1)}33%{opacity:.9;transform:scale(1)}55%{opacity:0;transform:scale(4)}100%{opacity:0}}
+.opt-pat-viz{position:relative;border-radius:14px;margin:-6px -6px 20px;padding:14px 12px 8px;background:linear-gradient(180deg,rgba(182,243,106,.035),transparent),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px);border:1px solid rgba(255,255,255,.05)}
+.opt-pat-viz svg{width:100%;height:auto;display:block;overflow:visible}
+.opt-pat-viz .rs{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:3 4}
+.opt-pat-viz .ss{fill:none;stroke:rgba(63,233,196,.75);stroke-width:1.5;stroke-dasharray:5 4;animation:opSup 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes opSup{0%,20%{opacity:.25}32%,85%{opacity:1}100%{opacity:.25}}
+.opt-pat-viz .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;fill:var(--opt);opacity:0;animation:opDot 5s ease-out infinite;animation-delay:var(--d,0s)}
+.opt-pat-k{font-family:var(--mono);font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--opt2);margin-bottom:8px}
+.opt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.opt-tags span{font-family:var(--mono);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#C9D6DC;border:1px solid rgba(182,243,106,.18);background:rgba(182,243,106,.04);border-radius:999px;padding:5px 10px}
+@media(max-width:1200px){.opt-pats{grid-template-columns:1fr 1fr}}
+
+.opt-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:14px;margin-top:44px}
+.opt-bento .opt-card{display:flex;flex-direction:column;justify-content:flex-end}
+.ob-big{grid-column:span 2;grid-row:span 2;background:radial-gradient(520px 320px at 85% 0%,rgba(182,243,106,.16),transparent),linear-gradient(165deg,rgba(16,26,20,.8),rgba(5,9,8,.66))!important;padding:34px!important}
+.ob-big .x-kicker{margin-bottom:14px}.ob-bt{font-family:'Archivo','Outfit',sans-serif;font-stretch:108%;font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1.05;color:#F2F6F8;margin-bottom:14px;letter-spacing:-.02em}
+.ob-w{grid-column:span 2}.ob-lic{flex-direction:row!important;align-items:center;justify-content:space-between!important;gap:20px}
+.ob-lt{font-family:'Archivo','Outfit',sans-serif;font-weight:800;font-size:22px;color:#F2F6F8;margin-top:8px}
+.opt-acc .x-wrap{text-align:center}.opt-acc .x-sub{margin:16px auto 0}
+.opt-inl{display:flex;gap:8px;max-width:900px;margin:40px auto 0;padding:9px;border-radius:18px;background:rgba(5,9,8,.82);border:1px solid rgba(182,243,106,.22);box-shadow:0 0 80px rgba(182,243,106,.08)}
+.opt-inl input:not(.opt-hp){flex:1;min-width:0;background:transparent;border:none;outline:none;padding:12px 14px;color:#F2F6F8;font-family:var(--font);font-size:15px}
+.opt-inl input:not(.opt-hp)+input:not(.opt-hp){border-left:1px solid rgba(255,255,255,.07)}
+.opt-inl .btn-opt{white-space:nowrap;padding:14px 26px}
+.opt-acc .opt-form-msg{text-align:center}
+.opt-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#7F939D}
+.opt-trust span::before{content:'✓ ';color:var(--opt)}
+@media(max-width:900px){.opt-bento{grid-template-columns:1fr 1fr}.opt-inl{flex-direction:column}.opt-inl input:not(.opt-hp)+input:not(.opt-hp){border-left:none;border-top:1px solid rgba(255,255,255,.07)}}
+@media(max-width:560px){.opt-bento{grid-template-columns:1fr}.ob-big,.ob-w{grid-column:auto;grid-row:auto}.ob-lic{flex-direction:column!important;align-items:flex-start}}
+
+.opt-acc-cta{margin-top:36px}.opt-acc-btn{font-size:17px;padding:19px 46px;border-radius:14px}
+#optApplyPage .login-box{width:520px}
+#optApplyPage .logo-dot{filter:hue-rotate(-48deg) saturate(1.2)}
+#optApplyPage .login-form{position:relative}
+.opt-ap-note{display:flex;align-items:flex-start;gap:10px;background:rgba(182,243,106,.05);border:1px solid rgba(182,243,106,.22);border-radius:9px;padding:11px 14px;margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.3px;line-height:1.6;color:var(--text)}
+.opt-ap-dot{width:7px;height:7px;border-radius:50%;background:var(--opt);box-shadow:0 0 10px var(--opt);margin-top:5px;flex-shrink:0}
+.opt-ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#optApplyPage .field textarea{width:100%;padding:12px 16px;background:rgba(3,6,7,.6);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--white);font-family:var(--font);font-size:14px;resize:none;outline:none}
+#optApplyPage .field input:focus,#optApplyPage .field select:focus,#optApplyPage .field textarea:focus{border-color:rgba(182,243,106,.55)!important;box-shadow:0 0 0 4px rgba(182,243,106,.1)!important}
+#optApplyPage .login-submit{background:linear-gradient(135deg,var(--opt),#7FE37A 55%,var(--opt2))!important;color:#06110A!important;box-shadow:0 10px 30px rgba(182,243,106,.25)!important}
+#optApplyPage .opt-form-msg{margin:0 0 10px;font-family:var(--mono);font-size:11px}
+.opt-ap-fine{text-align:center;font-family:var(--mono);font-size:9.5px;color:#5E717A;margin-top:12px;letter-spacing:.5px}
+#optApplyPage .opt-done{padding:20px 0}
+html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08)}
+@media(max-width:560px){.opt-ap-grid{grid-template-columns:1fr}}
+
+.opt-acc2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.oa-l{padding:clamp(30px,4vw,56px)!important;display:flex;flex-direction:column;justify-content:center}
+.oa-l .x-h2{margin-top:12px}.oa-l .opt-acc-btn{align-self:flex-start;margin-top:30px}
+.oa-fine{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#7F939D;margin-top:16px}
+.oa-r{padding:clamp(26px,3vw,44px)!important}
+.oa-step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.06)}.oa-step:last-child{border-bottom:none;padding-bottom:0}
+.oa-n{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--opt);color:var(--opt);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(182,243,106,.15)}
+.oa-t{font-family:'Archivo','Outfit',sans-serif;font-weight:700;font-size:17px;color:#F2F6F8;margin-bottom:3px}
+@media(max-width:900px){.opt-acc2{grid-template-columns:1fr}}
+html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
+#optionsPage .opt-foot{margin-top:clamp(200px,24vw,340px)!important}
+#optionsPage .x-h1{white-space:normal;font-size:clamp(36px,4.3vw,64px)}
+@media(prefers-reduced-motion:reduce){.opt-viz *,.opt-pat-viz *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
 </head>
 <body style="overflow-x:hidden;touch-action:manipulation">
 
 
 
 <div id="homePage" class="page active"></div>
+<div id="optionsPage" class="page"></div>
+<div id="optApplyPage" class="page"></div>
 <div id="disclosuresPage" class="page"></div>
 <div id="loginPage" class="page"></div>
 <div id="dashPage" class="page"></div>
@@ -7333,6 +7489,158 @@ function rw(v){return v.replace(/240,\s*192,\s*64/g,C).replace(/#d4a830/ig,DK).r
 function fix(root){if(!root)return;root.querySelectorAll('*').forEach(function(e){ATTR.forEach(function(a){var v=e.getAttribute(a);if(v&&/240,\s*192,\s*64|#d4a830|#F0C040|#F5D57A/i.test(v))e.setAttribute(a,rw(v));});});}
 var ap=document.getElementById('adminPage');var busy=false;function run(){if(busy)return;busy=true;fix(ap);busy=false;}
 new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
+</script>
+<script id="nq-options-js">
+// ═══════════ NQ ALPHA OPTIONS · second product line (self-hosted software, no login) ═══════════
+var OPT_PRICE='';    // e.g. '$2,500' — blank shows "Pricing on your call"
+var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
+function goOptions(){buildOptions();showPage('optionsPage');try{history.replaceState({page:'optionsPage'},'',location.pathname+'#options');}catch(e){}}
+function goFutures(){buildHome();showPage('homePage');}
+(function(){
+  // brand switcher bar (fixed, sits above both product lines; hidden on login/portal/admin)
+  function mount(){
+    if(document.getElementById('nqBrandbar'))return;
+    var b=document.createElement('div');b.id='nqBrandbar';
+    b.innerHTML='<div class="bb-inner"><button class="bb-tab" data-k="homePage"><span class="bb-name">NQ ALPHA</span><span class="bb-sub">FUTURES</span></button><span class="bb-sep"></span><button class="bb-tab" data-k="optionsPage"><span class="bb-name">NQ ALPHA</span><span class="bb-sub">OPTIONS</span></button></div>';
+    b.querySelector('[data-k=homePage]').onclick=function(){if(!document.getElementById('homePage').classList.contains('active'))goFutures();else window.scrollTo({top:0,behavior:'smooth'});};
+    b.querySelector('[data-k=optionsPage]').onclick=function(){if(!document.getElementById('optionsPage').classList.contains('active'))goOptions();else window.scrollTo({top:0,behavior:'smooth'});};
+    document.body.appendChild(b);sync();
+    new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+  function sync(){
+    var b=document.getElementById('nqBrandbar');if(!b)return;
+    var act=document.querySelector('.page.active'),id=act?act.id:'';
+    var show=id==='homePage'||id==='optionsPage';
+    b.style.display=show?'block':'none';document.documentElement.classList.toggle('has-bb',show);document.documentElement.classList.toggle('opt-on',id==='optionsPage');document.documentElement.classList.toggle('opt-ap',id==='optApplyPage');
+    [].forEach.call(b.querySelectorAll('.bb-tab'),function(t){t.classList.toggle('on',t.getAttribute('data-k')===id);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else setTimeout(mount,0);
+})();
+function optSubmit(e){
+  e.preventDefault();var f=e.target,btn=f.querySelector('button[type=submit]'),msg=f.querySelector('.opt-form-msg')||document.getElementById('optMsg');
+  var d={};[].forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.value.trim();});
+  if(!d.name||!d.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.textContent='Please add your name and a valid email.';msg.className='opt-form-msg err';return false;}
+  d.source='nqalpha.com/#options';btn.disabled=true;btn.textContent='Sending…';
+  fetch(OPT_LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
+    f.outerHTML='<div class="opt-done"><div class="opt-done-ic">✓</div><div class="x-h2" style="font-size:28px">Application received.</div><p class="x-sub" style="margin:12px auto 0;text-align:center">We review every application. If it’s a fit, we’ll reach out within 24 hours.</p></div>';msg.textContent='';setTimeout(function(){try{fitLoginBox();}catch(e){}},30);
+  }).catch(function(){btn.disabled=false;btn.textContent='Submit Application';msg.textContent='Something went wrong. Please try again in a minute.';msg.className='opt-form-msg err';});
+  return false;
+}
+function goOptApply(){buildOptApply();showPage('optApplyPage');setTimeout(function(){try{fitLoginBox();}catch(e){}},40);}
+function buildOptApply(){
+  var sel='style="width:100%"';
+  var h='<div class="login-wrap opt-apply"><div class="login-box">';
+  h+='<div class="login-logo" onclick="goOptions()"><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px"><div class="logo-dot"></div><span style="font-size:20px;font-weight:800;color:var(--white)">NQ ALPHA</span></div><div style="font-family:var(--mono);font-size:10px;color:var(--opt);letter-spacing:2px">OPTIONS · APPLICATION</div></div>';
+  h+='<form class="login-form" id="optApplyForm" onsubmit="return optSubmit(event)" novalidate>';
+  h+='<div class="opt-ap-note"><span class="opt-ap-dot"></span><div>LIMITED LICENSES. Every application is reviewed. Approval is not guaranteed.</div></div>';
+  h+='<div class="opt-ap-grid"><div class="field"><label>FULL NAME</label><input name="name" autocomplete="name" placeholder="Jane Doe"></div><div class="field"><label>PHONE</label><input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div></div>';
+  h+='<div class="field"><label>EMAIL</label><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>';
+  h+='<div class="opt-ap-grid"><div class="field"><label>BROKERAGE</label><select name="broker" '+sel+'><option value="">Select…</option><option>Webull</option><option>Other</option><option>No brokerage yet</option></select></div>'+
+     '<div class="field"><label>OPTIONS EXPERIENCE</label><select name="experience" '+sel+'><option value="">Select…</option><option>New to options</option><option>Some experience</option><option>Experienced</option></select></div></div>';
+  h+='<div class="field"><label>TRADINGVIEW PLAN</label><select name="tradingview" '+sel+'><option value="">Select…</option><option>Free</option><option>Essential</option><option>Plus</option><option>Premium or higher</option><option>Don’t have one</option></select></div>';
+  h+='<div class="field"><label>WHY DO YOU WANT ACCESS?</label><textarea name="notes" rows="2" placeholder="Optional"></textarea></div>';
+  h+='<input name="website" tabindex="-1" autocomplete="off" class="opt-hp">';
+  h+='<div class="opt-form-msg"></div><button type="submit" class="login-submit opt-ap-submit">Submit Application</button>';
+  h+='<div class="opt-ap-fine">We never request account access, keys or funds.</div></form>';
+  h+='<div class="login-back" onclick="goOptions()">← Back to NQ Alpha Options</div>';
+  h+='</div></div>';
+  document.getElementById('optApplyPage').innerHTML=h;
+}
+function optChapter(num,kicker,title,sub,id){
+  return '<section class="x-chapter" id="'+id+'"><div class="x-wrap"><header class="x-chead"><div class="x-cnum"><span>'+num+'</span></div><div class="x-ctext"><div class="x-kicker">'+kicker+'</div><h2 class="x-h2">'+title+'</h2>'+(sub?'<p class="x-sub">'+sub+'</p>':'')+'</div></header>';
+}
+function buildOptions(){
+  var h='<div class="x-shell opt-shell">';
+  // nav
+  h+='<nav class="x-nav opt-nav"><a class="x-brand" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></a>'+
+     '<div class="x-links"><a href="#" data-to="o-how">How it works</a><a href="#" data-to="o-patterns">Patterns</a><a href="#" data-to="o-results">Backtest</a><a href="#" data-to="o-get">What you get</a><a href="#" data-to="o-access">Access</a></div>'+
+     '<div class="x-navbtns"><button class="btn opt-btn-sm" data-apply="1">APPLY FOR ACCESS</button></div></nav>';
+  // hero
+  h+='<section class="x-hero opt-hero"><canvas class="opt-hero-canvas" aria-hidden="true"></canvas><div class="x-hero-shade" aria-hidden="true"></div><div class="x-hero-inner"><div class="x-hero-copy">';
+  h+='<div class="x-eyebrow opt-eyebrow">OPTIONS AUTOMATION · LIMITED LICENSES</div>';
+  h+='<h1 class="x-h1">Pattern Spotted.<span>Automated Execution.</span></h1>';
+  h+='<p class="x-lede">Most traders buy the breakout. This buys before it, getting you in at a better price with more room to profit. It scans your watchlist, grades every setup and buys calls at support, automatically. You own the software, you control the account, and we never touch either.</p>';
+  h+='<div class="x-ctas"><button class="btn-opt" data-apply="1">Apply for Access</button><button class="btn-ghost" data-to="o-how">How it works ↓</button></div>';
+  h+='</div></div><div class="opt-strip"><span><b>4</b>bullish patterns</span><span><b>Daily + 4H</b>charts</span><span><b>A–D</b>setup grades</span><span><b>One-time</b>license</span><span><b>0</b>access to your account</span></div></section>';
+  // 01 how it works
+  h+=optChapter('01','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
+  h+='<div class="opt-steps">';
+  var stepViz=[
+   '<svg viewBox="0 0 200 70" class="opt-viz"><g class="sc-bars">'+[14,26,18,34,22,40,16,30,24,44,20,36,28,46,18,32].map(function(v,i){return '<rect x="'+(6+i*12)+'" y="'+(62-v)+'" width="7" height="'+v+'" rx="1.5" style="animation-delay:'+(i*0.12).toFixed(2)+'s"/>';}).join('')+'</g><rect class="sc-line" x="0" y="4" width="2" height="62"/></svg>',
+   '<svg viewBox="0 0 200 70" class="opt-viz">'+['A','B','C','D'].map(function(g,i){return '<g class="gr gr'+i+'"><rect x="'+(10+i*47)+'" y="12" width="38" height="46" rx="10"/><text x="'+(29+i*47)+'" y="43">'+g+'</text></g>';}).join('')+'<line class="gr-x" x1="152" y1="20" x2="184" y2="50"/></svg>',
+   '<svg viewBox="0 0 200 70" class="opt-viz"><path class="bz" d="M0 46 L200 46"/><path class="pp" pathLength="100" d="M4 10 L30 30 L46 22 L72 44 L92 30 L118 46 L146 24 L162 30 L196 6"/><circle class="dot" cx="118" cy="46" r="4"/><circle class="ring" cx="118" cy="46" r="4"/></svg>',
+   '<svg viewBox="0 0 200 70" class="opt-viz"><path class="pp" pathLength="100" d="M4 60 L30 48 L48 52 L76 34 L96 40 L124 22 L142 28 L170 10 L196 14"/><path class="tr" pathLength="100" d="M4 66 L48 66 L48 58 L96 58 L96 46 L142 46 L142 34 L196 34"/></svg>'];
+  [['Screen','Your watchlist is scanned around the clock on the daily and 4-hour charts. Proprietary detection logic throws out sloppy, low-quality structures and only flags clean continuation patterns.'],
+   ['Grade','Every setup is scored by a multi-factor quality model that weighs the stock, the pattern itself and the broader market. Each one gets a letter grade, and the weakest setups never get traded.'],
+   ['Buy at support','No chasing breakouts. The bot waits for price to pull back to confirmed support, then picks and buys a call contract automatically, sized to your settings.'],
+   ['Manage','Every position gets its own risk management for its pattern: stops, profit targets and trailing exits all run automatically. You can override any trade from your dashboard in one click.']].forEach(function(s,i){
+    h+='<div class="opt-card opt-step"><div class="opt-step-n">0'+(i+1)+'</div><div class="opt-card-t">'+s[0]+'</div><div class="opt-card-d">'+s[1]+'</div></div>';});
+  h+='</div></div></section>';
+  // 02 patterns
+  h+=optChapter('02','The setups','Four patterns.<br><em>One rule.</em>','Every setup is bought at support, before the breakout. Each pattern has its own stop and exit.','o-patterns');
+  h+='<div class="opt-pats">';
+  [['Bull Flag','Continuation','A sharp move up, the pole, followed by a tight channel that drifts slightly lower, like a flag on a pole.',
+    'M10 100 L60 20 L75 38 L85 30 L100 48 L110 40 L125 58 L145 40 L158 46 L192 8','M55 18 L140 52','M65 34 L140 64',125,58,['Buy · lower rail','Exit · dynamic']],
+   ['Bull Pennant','Coil','A sharp move up, followed by a small triangle where lower highs and higher lows squeeze together.',
+    'M10 100 L55 18 L70 62 L85 32 L97 56 L110 42 L122 50 L148 30 L158 36 L192 8','M50 16 L140 46','M60 64 L140 46',122,50,['Buy · rising support','Exit · objective']],
+   ['Falling Wedge','Reversal','Two downward-sloping trendlines that narrow toward a point, with each low shallower than the last.',
+    'M15 15 L35 50 L60 40 L80 67 L100 58 L125 84 L150 55 L162 62 L192 22','M10 13 L140 72','M20 44 L140 90',125,84,['Buy · near apex','Stop · follows line']],
+   ['Ascending Triangle','Compression','A flat line of resistance on top with a rising line of higher lows underneath, pinching price upward.',
+    'M10 95 L30 25 L50 70 L75 25 L95 55 L120 25 L140 40 L160 25 L170 32 L192 6','M25 25 L165 25','M35 75 L150 37',140,40,['Buy · higher low','Exit · measured move']]].forEach(function(p,i){
+    h+='<div class="opt-card opt-pat" style="--d:'+(i*0.35)+'s"><div class="opt-pat-viz"><svg viewBox="0 0 200 110"><defs><linearGradient id="og'+i+'" x1="0" x2="1"><stop offset="0" stop-color="#B6F36A"/><stop offset="1" stop-color="#3FE9C4"/></linearGradient></defs><path class="rs" d="'+p[4]+'"/><path class="ss" d="'+p[5]+'"/><path class="pp" pathLength="100" stroke="url(#og'+i+')" d="'+p[3]+'"/><circle class="dot" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><circle class="ring" cx="'+p[6]+'" cy="'+p[7]+'" r="4.5"/><text class="lbl" x="'+(p[6]+8)+'" y="'+(p[7]+16)+'">BUY</text></svg></div>'+
+      '<div class="opt-pat-k">'+p[1]+'</div><div class="opt-card-t">'+p[0]+'</div><div class="opt-card-d">'+p[2]+'</div></div>';});
+  h+='</div></div></section>';
+  // 03 results
+  h+=optChapter('03','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily setup since January 2023, run through the same rules the software uses today.','o-results');
+  h+='<div class="opt-stats"><div class="opt-stat"><div class="l">Hypothetical net</div><div class="v g">$427,511</div><div class="s">622 trades · $1,000 each</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v">2.53</div><div class="s">gross wins ÷ gross losses</div></div><div class="opt-stat"><div class="l">Win rate</div><div class="v">34%</div><div class="s">small losses, large winners</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r">−$16,713</div><div class="s">peak to trough</div></div></div>';
+  h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Win rate</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
+  [['Bull Pennant',206,'36%','$158,653','2.8'],['Bull Flag',165,'30%','$124,358','2.5'],['Falling Wedge',160,'37%','$86,260','2.2'],['Ascending Triangle',91,'32%','$58,241','2.5']].forEach(function(r){
+    h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="g">'+r[3]+'</td><td>'+r[4]+'</td></tr>';});
+  h+='</tbody></table><div class="opt-note">About two in three trades lose a small, capped amount; a minority of winners produce most of the profit. Expect losing streaks.</div></div>';
+  h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily setups only, Jan 2023 – Nov 2026, $1,000 per trade, max 15 open positions, D-grade setups skipped. Simulated results do not guarantee future results.</div>';
+  h+='</div></section>';
+  // 04 what you get (bento)
+  h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','','o-get');
+  h+='<div class="opt-bento">'+
+   '<div class="opt-card ob-big"><div class="x-kicker">The promise</div><div class="ob-bt">Your keys.<br>Your server.<br>Your money.</div><div class="opt-card-d">We never log in to your broker, hold your keys or move your funds.</div></div>'+
+   '<div class="opt-card"><div class="opt-card-t">Screener</div><div class="opt-card-d">Four patterns, graded and alerted.</div></div>'+
+   '<div class="opt-card"><div class="opt-card-t">Options bot</div><div class="opt-card-d">Fully automatic, on your own server.</div></div>'+
+   '<div class="opt-card"><div class="opt-card-t">Dashboard</div><div class="opt-card-d">Live P&amp;L and one-click close.</div></div>'+
+   '<div class="opt-card"><div class="opt-card-t">Practice mode</div><div class="opt-card-d">Watch it trade before you go live.</div></div>'+
+   '<div class="opt-card ob-w"><div class="opt-card-t">One-on-one setup</div><div class="opt-card-d">We walk you through every step and stay on to keep it running smoothly.</div></div>'+
+   '<div class="opt-card ob-w ob-lic"><div><div class="x-kicker">License</div><div class="ob-lt">'+(OPT_PRICE?OPT_PRICE+' one-time.':'One-time. No monthly fee.')+'</div></div><button class="btn-opt" data-apply="1">Apply for Access</button></div>'+
+   '</div></div></section>';
+  // 05 access (split: pitch + what happens next)
+  h+='<section class="x-chapter" id="o-access"><div class="x-wrap"><div class="opt-acc2">';
+  h+='<div class="opt-card oa-l"><div class="x-kicker">Access · By application</div><h2 class="x-h2">We’re selective.<br><em>On purpose.</em></h2><p class="x-sub">Every license comes with one-on-one setup, so we keep the number small. Apply and we’ll reach out if it’s a fit.</p><button class="btn-opt opt-acc-btn" data-apply="1">Apply for Access →</button><div class="oa-fine">Takes under a minute · Never touches your funds</div></div>';
+  h+='<div class="opt-card oa-r"><div class="x-kicker" style="margin-bottom:6px">After you apply</div>';
+  [['Application reviewed','We read every one personally.'],['Intro call','Within 24 hours if it’s a fit.'],['Guided setup','Running in practice mode that week.'],['You go live','On your terms, in your account.']].forEach(function(r,i){
+    h+='<div class="oa-step"><div class="oa-n">0'+(i+1)+'</div><div><div class="oa-t">'+r[0]+'</div><div class="opt-card-d">'+r[1]+'</div></div></div>';});
+  h+='</div></div></div></section>';
+  // FAQ
+  h+='<section class="x-chapter"><div class="x-wrap"><div class="opt-faq">';
+  [['Do you trade my account?','No. NQ Alpha Options is software you own. It runs on your own server using API keys you create. We never connect to your brokerage, hold your keys or control your funds.'],
+   ['How is this different from NQ Alpha Futures?','Same company, different product. NQ Alpha Futures trades Micro Nasdaq futures. NQ Alpha Options finds chart patterns on stocks and trades call options, and you run it yourself.'],
+   ['How much money do I need?','It’s configurable. The backtest used $1,000 per trade with up to 15 positions open. Options can lose 100% of their value, so only trade money you can afford to lose.'],
+   ['Can I test it first?','Yes. The bot starts in practice mode and logs every trade it would take, until you decide to switch it on.'],
+   ['Is this financial advice?','No. The software applies the same fixed rules for every user and does not give personalized investment advice.']].forEach(function(q){
+    h+='<details class="x-qa"><summary>'+q[0]+'<span class="opt-plus">+</span></summary><div class="opt-qa-a">'+q[1]+'</div></details>';});
+  h+='</div></div></section>';
+  // footer
+  h+='<footer class="x-foot opt-foot"><div class="x-foot-mark"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></div><p>⚠ Hypothetical results · Not indicative of future results · Options involve substantial risk, including loss of the entire premium.</p><p class="m">NQ Alpha Options is self-directed software. NQ Alpha LLC is not a broker-dealer or investment adviser, does not provide personalized investment advice and never has access to customer accounts or funds.</p></footer>';
+  h+='</div>';
+  var pg=document.getElementById('optionsPage');pg.classList.add('x-home','opt-home');pg.innerHTML=h;
+  [].forEach.call(pg.querySelectorAll('[data-to]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('data-to'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+  [].forEach.call(pg.querySelectorAll('[data-apply]'),function(b){b.addEventListener('click',function(e){e.preventDefault();goOptApply();});});
+  var nav=pg.querySelector('.opt-nav');addEventListener('scroll',function(){if(pg.classList.contains('active'))nav.classList.toggle('x-scrolled',scrollY>30);},{passive:true});
+  try{var cv=pg.querySelector('.opt-hero-canvas');if(cv&&window.NQHeroBG)setTimeout(function(){NQHeroBG(cv,3);},60);}catch(e){}
+}
+
+(function(){
+  function route(){if(location.hash==='#options'){goOptions();}else if(location.hash==='#optApply'){buildOptions();goOptApply();}}
+  if(document.readyState==='complete')route();else addEventListener('load',route);
+  addEventListener('popstate',function(e){var pg=(e.state&&e.state.page)||'';if(pg==='optionsPage'||location.hash==='#options'){buildOptions();showPage('optionsPage',true);}else if(pg==='optApplyPage'){buildOptApply();showPage('optApplyPage',true);}});
+})();
 </script>
 </body>
 </html>
