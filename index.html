@@ -1560,6 +1560,7 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
 }
 #homePage .x-nav .x-brand::after{content:'FUTURES';font-family:var(--mono);font-size:9px;letter-spacing:2.6px;color:#00E8A2;margin-left:2px;align-self:center}
 @media(max-width:640px){#homePage .x-nav .x-brand::after{font-size:8px;letter-spacing:2px}}
+@media(max-width:360px){#optionsPage .x-eng-live{white-space:normal;letter-spacing:1px}}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 @media(prefers-reduced-motion:reduce){.opt-viz *,.opt-pat-viz *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 </style>
@@ -7598,6 +7599,7 @@ new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
 var OPT_PRICE='';    // e.g. '$2,500' — blank shows "Pricing on your call"
 var OPT_TOS_URL='';   // paste the Terms of Service link here when it's ready
 var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
+var OPT_TITLE='NQ Alpha Options — Automated Chart-Pattern Options Software',NQ_FUT_TITLE=document.title;
 function goOptions(){buildOptions();showPage('optionsPage');try{history.replaceState({page:'optionsPage'},'',location.pathname+'#options');}catch(e){}}
 function goFutures(){buildHome();showPage('homePage');}
 (function(){
@@ -7615,7 +7617,7 @@ function goFutures(){buildHome();showPage('homePage');}
     var b=document.getElementById('nqBrandbar');if(!b)return;
     var act=document.querySelector('.page.active'),id=act?act.id:'';
     var show=id==='homePage'||id==='optionsPage';
-    b.style.display=show?'block':'none';document.documentElement.classList.toggle('has-bb',show);document.documentElement.classList.toggle('opt-on',id==='optionsPage');document.documentElement.classList.toggle('opt-ap',id==='optApplyPage');
+    b.style.display=show?'block':'none';document.documentElement.classList.toggle('has-bb',show);document.documentElement.classList.toggle('opt-on',id==='optionsPage');try{if(id==='optionsPage'||id==='optApplyPage')document.title=(id==='optApplyPage'?'Request Access — ':'')+OPT_TITLE;else if(document.title.indexOf('NQ Alpha Options')===0||document.title.indexOf('Request Access — NQ Alpha Options')===0)document.title=NQ_FUT_TITLE;}catch(e){}document.documentElement.classList.toggle('opt-ap',id==='optApplyPage');
     [].forEach.call(b.querySelectorAll('.bb-tab'),function(t){t.classList.toggle('on',t.getAttribute('data-k')===id);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else setTimeout(mount,0);
