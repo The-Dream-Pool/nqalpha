@@ -1321,7 +1321,8 @@ body::after{z-index:-1;}
 html.has-bb .x-nav{top:48px!important}
 html.has-bb #homePage nav:not(.x-nav),html.has-bb #optionsPage nav:not(.x-nav){top:34px}
 html.has-bb body{padding-top:0}
-#optionsPage .logo-dot{filter:hue-rotate(-48deg) saturate(1.2);box-shadow:0 0 18px rgba(182,243,106,.25)!important}
+#optionsPage .logo-dot,#optApplyPage .logo-dot{filter:none!important;animation:optLogoGlow 4.5s ease-in-out infinite!important;box-shadow:0 0 0 1px rgba(182,243,106,.45),0 6px 22px rgba(182,243,106,.2),0 0 40px rgba(182,243,106,.1)!important}
+@keyframes optLogoGlow{0%,100%{box-shadow:0 0 0 1px rgba(182,243,106,.4),0 6px 22px rgba(182,243,106,.16),0 0 40px rgba(182,243,106,.08)}50%{box-shadow:0 0 0 1px rgba(182,243,106,.6),0 6px 26px rgba(182,243,106,.28),0 0 48px rgba(182,243,106,.14)}}
 .opt-word-sub{font-family:var(--mono);font-size:9px;letter-spacing:2.6px;color:var(--opt);margin-left:2px;align-self:center}
 .opt-btn-sm{font-size:10px!important;padding:9px 16px!important;border-color:rgba(182,243,106,.4)!important;color:var(--opt)!important;letter-spacing:1.5px}
 .opt-btn-sm:hover{background:rgba(182,243,106,.08)!important}
@@ -1432,7 +1433,6 @@ html.has-bb body{padding-top:0}
 
 .opt-acc-cta{margin-top:36px}.opt-acc-btn{font-size:17px;padding:19px 46px;border-radius:14px}
 #optApplyPage .login-box{width:520px}
-#optApplyPage .logo-dot{filter:hue-rotate(-48deg) saturate(1.2)}
 #optApplyPage .login-form{position:relative}
 .opt-ap-note{display:flex;align-items:flex-start;gap:10px;background:rgba(182,243,106,.05);border:1px solid rgba(182,243,106,.22);border-radius:9px;padding:11px 14px;margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.3px;line-height:1.6;color:var(--text)}
 .opt-ap-dot{width:7px;height:7px;border-radius:50%;background:var(--opt);box-shadow:0 0 10px var(--opt);margin-top:5px;flex-shrink:0}
@@ -1471,7 +1471,11 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
   .opt-acc-btn{width:100%;justify-content:center}.oa-l .opt-acc-btn{align-self:stretch}
   .opt-stats{gap:10px}
   #optApplyPage .login-box{width:100%}
+  .opt-hero .x-ctas .btn-opt{width:100%;padding:17px 20px}
+  .ob-lic .btn-opt{width:100%}
+  .opt-hero-canvas{filter:hue-rotate(-52deg) saturate(1.3) brightness(1.35)}
 }
+#optionsPage .x-tk-sep{color:var(--opt)!important}
 html.opt-on #x-bg{filter:hue-rotate(-48deg) saturate(1.35) brightness(1.08);transition:filter .4s}
 #optionsPage .opt-foot{margin-top:clamp(200px,24vw,340px)!important}
 #optionsPage .x-h1{white-space:normal;font-size:clamp(36px,4.3vw,64px)}
@@ -7578,7 +7582,9 @@ function buildOptions(){
   h+='<h1 class="x-h1">Pattern Spotted.<span>Automated Execution.</span></h1>';
   h+='<p class="x-lede">Most traders buy the breakout. This buys before it, getting you in at a better price with more room to profit. It scans your watchlist, grades every setup and buys calls at support, automatically. You own the software, you control the account, and we never touch either.</p>';
   h+='<div class="x-ctas"><button class="btn-opt" data-apply="1">Apply for Access</button><button class="btn-ghost" data-to="o-how">How it works ↓</button></div>';
-  h+='</div></div><div class="opt-strip"><span><b>4</b>bullish patterns</span><span><b>Daily + 4H</b>charts</span><span><b>A–D</b>setup grades</span><span><b>One-time</b>license</span><span><b>0</b>access to your account</span></div></section>';
+  var tk=[['4','Bullish patterns'],['Daily + 4H','Charts'],['A–D','Setup grades'],['$427,511','Hypothetical backtest net · Simulated'],['2.53','Profit factor · Simulated'],['One-time','License'],['Practice mode','Before you go live'],['Your server','Your keys · Your money']];
+  var tkr=tk.map(function(i){return '<span class="x-tk"><b>'+i[0]+'</b><i>'+i[1]+'</i></span>';}).join('<span class="x-tk-sep">◆</span>');
+  h+='</div></div><div class="x-ticker opt-ticker"><div class="x-tk-track">'+tkr+'<span class="x-tk-sep">◆</span>'+tkr+'<span class="x-tk-sep">◆</span></div></div></section>';
   // 01 how it works
   h+=optChapter('01','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
   h+='<div class="opt-steps">';
