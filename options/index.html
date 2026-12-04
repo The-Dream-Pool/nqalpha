@@ -1679,10 +1679,10 @@ function showPage(id,fromHistory){document.querySelectorAll('.page').forEach(fun
   try{ if(!fromHistory){ if(id==='homePage'){ history.replaceState({page:'homePage'},'',location.pathname); } else { history.pushState({page:id},'',location.pathname+'#'+id.replace('Page','')); } } }catch(e){}
 }
 function syncLoginLock(){var p=document.querySelector('.page.active');var isLogin=!!(p&&p.querySelector(':scope > .login-wrap'));document.documentElement.classList.toggle('lock-scroll',isLogin);document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('login-mode',x===p&&isLogin);});fitLoginBox();}
-function fitLoginBox(){var box=document.querySelector('.page.active.login-mode .login-box');if(!box)return;box.style.transform='';var avail=(window.visualViewport?window.visualViewport.height:window.innerHeight)-24;var need=box.getBoundingClientRect().height;var k=need>avail?Math.max(.6,avail/need):1;box.style.transform=k<1?'scale('+k.toFixed(3)+')':'';}
+function fitLoginBox(){var box=document.querySelector('.page.active.login-mode .login-box');if(!box)return;if(box.closest('#optApplyPage')&&window.OA_MODE==='scroll'&&innerWidth<=760){box.style.transform='';document.documentElement.classList.add('oa-scroll');return;}document.documentElement.classList.remove('oa-scroll');box.style.transform='';var avail=(window.visualViewport?window.visualViewport.height:window.innerHeight)-24;var need=box.getBoundingClientRect().height;var k=need>avail?Math.max(.6,avail/need):1;box.style.transform=k<1?'scale('+k.toFixed(3)+')':'';}
 window.addEventListener('resize',fitLoginBox);if(window.visualViewport)window.visualViewport.addEventListener('resize',fitLoginBox);
-document.addEventListener('touchmove',function(e){if(document.documentElement.classList.contains('lock-scroll')&&!e.target.closest('input,textarea,select'))e.preventDefault();},{passive:false});
-document.addEventListener('wheel',function(e){if(document.documentElement.classList.contains('lock-scroll'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',function(e){if(document.documentElement.classList.contains('lock-scroll')&&!e.target.closest('input,textarea,select')&&!(document.documentElement.classList.contains('oa-scroll')&&e.target.closest('#optApplyPage')))e.preventDefault();},{passive:false});
+document.addEventListener('wheel',function(e){if(document.documentElement.classList.contains('lock-scroll')&&!(document.documentElement.classList.contains('oa-scroll')&&e.target.closest('#optApplyPage')))e.preventDefault();},{passive:false});
 window.addEventListener('popstate',function(e){var pg=(e.state&&e.state.page)||'homePage';if(document.getElementById(pg)){if(pg==='loginPage'){buildLogin();}else if(pg==='adminPage'){buildAdminLogin();}showPage(pg,true);}});
 var STRAT_ALIAS={'VWAP30':'ALPHA','VWAP28':'BETA','SMA25':'GAMMA','VWAP25':'DELTA'};
 function aliasStrat(s){return STRAT_ALIAS[s]||s;}
@@ -7626,6 +7626,7 @@ new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
 var OPT_PRICE='$2,500', OPT_FOUNDING='$1,250', OPT_FOUNDING_N=10;   // founding price for the first OPT_FOUNDING_N licenses (set OPT_FOUNDING='' to end it)
 var OPT_TOS_URL='';   // paste the Terms of Service link here when it's ready
 var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
+window.OA_MODE=window.OA_MODE||'compact';if(window.OA_MODE==='compact')document.documentElement.classList.add('oa-compact');
 function pickRegInt(v){var h=document.getElementById('regInterest');if(h)h.value=v;[].forEach.call(document.querySelectorAll('.reg-int'),function(b){var on=b.getAttribute('data-v')===v;b.style.borderColor=on?'var(--green)':'var(--bd)';b.style.background=on?'rgba(0,232,162,.08)':'transparent';b.style.color=on?'var(--green)':'var(--muted)';});}
 /* futures home -> options cross-sell (additive; futures copy untouched) */
 (function(){
@@ -7638,6 +7639,8 @@ function pickRegInt(v){var h=document.getElementById('regInterest');if(h)h.value
   '.xs-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.xs-s{border:1px solid var(--bd);border-radius:14px;padding:16px 12px;background:rgba(4,8,13,.6);text-align:center}.xs-s b{display:block;font:500 clamp(18px,2.2vw,24px) var(--mono);color:#B6F36A}.xs-s span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}'+
   '.xs-fine{grid-column:1/-1;font:400 10.5px var(--mono);color:var(--muted);letter-spacing:.4px;margin-top:-8px}'+
   '@media(max-width:760px){.xs-card{grid-template-columns:1fr;padding:26px 18px}.xs-stats{grid-template-columns:1fr 1fr 1fr}.xs-btns button{flex:1;font-size:13px;padding:13px 12px}.xs-l{display:none}.xs-s2{display:inline!important}}.xs-s2{display:none}';
+  css+='html.oa-scroll #optApplyPage.login-mode{overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}html.oa-scroll #optApplyPage .login-wrap{height:auto;min-height:100%;overflow:visible;touch-action:pan-y;padding-top:18px;padding-bottom:40px}';
+  css+='@media(max-width:760px){html.oa-compact #optApplyPage .opt-ap-note{padding:9px 12px;margin-bottom:12px;font-size:10px}html.oa-compact #optApplyPage .field{margin-bottom:8px}html.oa-compact #optApplyPage .field label{font-size:9px;margin-bottom:4px}html.oa-compact #optApplyPage .field input,html.oa-compact #optApplyPage .field select{padding-top:9px!important;padding-bottom:9px!important}html.oa-compact #optApplyPage .field textarea{height:40px;padding-top:9px}html.oa-compact #optApplyPage .oa-int-b{padding:9px 6px}html.oa-compact #optApplyPage .login-submit{padding-top:12px!important;padding-bottom:12px!important}html.oa-compact #optApplyPage .login-box{padding-top:18px!important;padding-bottom:16px!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function goOpt(apply){if(location.protocol==='file:'){try{if(apply){buildOptions();goOptApply();}else goOptions();}catch(e){}return;}location.href='/options/'+(apply?'#optApply':'');}
   window.xsGoOpt=goOpt;
@@ -7701,7 +7704,6 @@ function buildOptApply(){
      '<div class="field"><label>OPTIONS EXPERIENCE</label><select name="experience" '+sel+'><option value="">Select…</option><option>New to options</option><option>Some experience</option><option>Experienced</option></select></div></div>';
   h+='<div class="field"><label>INTERESTED IN</label><div class="oa-int">'+[['options','Options'],['futures','Futures'],['both','Both']].map(function(x){return '<button type="button" class="oa-int-b'+(x[0]==='options'?' on':'')+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div><input type="hidden" name="interest" value="options"></div>';
   h+='<div class="field"><label>TRADINGVIEW PLAN</label><select name="tradingview" '+sel+'><option value="">Select…</option><option>Free</option><option>Essential</option><option>Plus</option><option>Premium or higher</option><option>Don’t have one</option></select></div>';
-  h+='<div class="field"><label>WHY DO YOU WANT ACCESS?</label><textarea name="notes" rows="2" placeholder="Optional"></textarea></div>';
   h+='<label class="opt-agree"><input type="checkbox" id="optAgree"><span>I agree to be contacted about NQ Alpha Options'+(OPT_TOS_URL?' and to the <a href="'+OPT_TOS_URL+'" target="_blank" rel="noopener" style="color:var(--opt);text-decoration:underline">Terms of Service</a>':'')+'.</span></label>';
   h+='<input name="website" tabindex="-1" autocomplete="off" class="opt-hp">';
   h+='<div class="opt-form-msg"></div><button type="submit" class="login-submit opt-ap-submit">Submit Application</button>';
