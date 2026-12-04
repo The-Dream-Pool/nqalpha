@@ -7728,6 +7728,29 @@ function optPriceBlock(compact){
   return '<div class="op-price'+(compact?' op-compact':'')+'">'+(OPT_FOUNDING?'<span class="op-now">'+OPT_FOUNDING+'</span>':'')+full+'<span class="op-unit">one-time license</span>'+
     (OPT_FOUNDING?'<div class="op-badge"><i></i>50% off · first '+OPT_FOUNDING_N+' licenses only</div>':'<div class="op-note">No monthly fee</div>')+'</div>';
 }
+(function(){var st=document.createElement('style');st.textContent='.ol-bar{display:flex;align-items:stretch;gap:24px;flex-wrap:wrap;padding:26px 30px;border-radius:18px;cursor:pointer;border:1px solid rgba(182,243,106,.35);background:linear-gradient(135deg,rgba(182,243,106,.08),rgba(182,243,106,.02) 45%,rgba(14,22,32,.7));transition:border-color .2s,box-shadow .2s;position:relative}.ol-bar:hover{border-color:rgba(182,243,106,.6);box-shadow:0 10px 40px rgba(182,243,106,.06)}.ol-info{flex:1;min-width:260px}.ol-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ol-dot{width:7px;height:7px;border-radius:50%;background:#B6F36A;box-shadow:0 0 10px #B6F36A;animation:olp 2s ease-in-out infinite}@keyframes olp{50%{opacity:.3}}.ol-title{font:500 10px var(--mono);letter-spacing:2.4px;color:var(--muted)}.ol-tag{display:inline-flex;padding:3px 10px;border-radius:12px;font:700 8px var(--mono);letter-spacing:1.2px;white-space:nowrap}.ol-tag.lime{color:#B6F36A;background:rgba(182,243,106,.1);border:1px solid rgba(182,243,106,.35)}.ol-tag.gold{color:var(--gold);background:rgba(240,192,64,.08);border:1px solid rgba(240,192,64,.35)}.ol-head{font-size:15px;color:var(--white);font-weight:600}.ol-meta{font:500 11px var(--mono);color:var(--muted);letter-spacing:.6px;margin-top:5px}.ol-hint{font:500 10.5px var(--mono);color:var(--muted);letter-spacing:.8px;margin-top:8px}.ol-short{display:none}.ol-stats{display:flex;align-items:center;flex-wrap:wrap}.ol-st{text-align:center;padding:2px 18px;border-left:1px solid var(--bd)}.ol-st .l{font:500 9px var(--mono);letter-spacing:1px;color:var(--muted);margin-bottom:5px;white-space:nowrap}.ol-st .v{font:700 19px var(--mono);color:var(--white)}.ol-st .v.up{color:#B6F36A}.ol-st .v.dn{color:#FF7A85}.ol-arrow{align-self:center;color:var(--muted);font-size:14px;transition:transform .3s}.ol-bar.open .ol-arrow{transform:rotate(180deg)}.ol-body{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s ease}.ol-body.open{max-height:1400px;opacity:1}.ol-tblwrap{margin-top:12px;border:1px solid var(--bd);border-radius:14px;overflow:auto;max-height:520px;background:rgba(4,8,13,.6)}.ol-tbl{width:100%;border-collapse:collapse;font:400 12px var(--mono)}.ol-tbl th{position:sticky;top:0;background:#070C12;text-align:left;font:500 9px var(--mono);letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;padding:11px 14px;border-bottom:1px solid var(--bd)}.ol-tbl td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text);white-space:nowrap}.ol-tbl td.s{color:var(--white);font-weight:700;font-family:var(--font)}.ol-tbl td.up{color:#B6F36A}.ol-tbl td.dn{color:#FF7A85}.ol-tbl tr:last-child td{border-bottom:0}.ol-foot{font:500 9.5px var(--mono);letter-spacing:1.2px;color:var(--muted);text-align:center;margin-top:16px;text-transform:uppercase;line-height:1.8}@media(max-width:760px){.ol-bar{padding:20px 18px;gap:16px}.ol-full{display:none}.ol-short{display:inline}.ol-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%}.ol-st{border-left:0;border-top:1px solid var(--bd);padding:10px 0 0}.ol-arrow{position:absolute;top:20px;right:18px}.ol-head{font-size:14px;padding-right:18px}.ol-tbl th,.ol-tbl td{padding:9px 10px}.ol-tbl th:nth-child(4),.ol-tbl td:nth-child(4){display:none}}';document.head.appendChild(st);})();
+var OPT_LIVE_URL='https://flagtrader-production.up.railway.app/public/recent',_olTimer=null;
+function _olMon(x){if(!x)return'';var p=x.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+(+p[2]);}
+function _olUsd(n){return (n>=0?'+$':'−$')+Math.abs(Math.round(n)).toLocaleString();}
+function _olDays(a,b){if(!a||!b)return'';var d=Math.round((new Date(b)-new Date(a))/864e5);return d<=0?'Same day':d+(d===1?' day':' days');}
+function optLiveToggle(){var b=document.getElementById('olBody'),bar=document.getElementById('olBar');if(!b)return;var o=!b.classList.contains('open');b.classList.toggle('open',o);bar.classList.toggle('open',o);bar.setAttribute('aria-expanded',o?'true':'false');}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#olBar'))optLiveToggle();});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.id==='olBar'){e.preventDefault();optLiveToggle();}});
+function optLiveLoad(){var ch=document.getElementById('olChapter');if(!ch)return;
+  fetch(OPT_LIVE_URL,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.trades||!d.trades.length){ch.hidden=true;return;}
+    var live=d.mode==='live',S=d.summary||{},n=S.closed||0,wr=n?Math.round(S.wins/n*100):0,net=S.net||0,ratio=S.avg_loss?Math.abs(S.avg_win/S.avg_loss):0;
+    document.getElementById('olTitle').textContent=live?'LIVE ACCOUNT RESULTS':'DEMO ACCOUNT RESULTS';
+    document.getElementById('olKind').textContent=live?'REAL MONEY · REAL FILLS':'REAL-TIME QUOTES · SIMULATED FILLS';
+    document.getElementById('olHead').textContent=_olUsd(net)+' net across '+n+' closed trade'+(n===1?'':'s')+' since '+_olMon(S.since);
+    document.getElementById('olMeta').textContent='$1,000 PER TRADE · CALL OPTIONS · 4H + DAILY · BEST TRADE +'+Math.round(S.best_pct||0)+'%';
+    document.getElementById('olStats').innerHTML='<div class="ol-st"><div class="l">NET P&amp;L</div><div class="v '+(net>=0?'up':'dn')+'">'+_olUsd(net)+'</div></div><div class="ol-st"><div class="l">WIN RATE</div><div class="v">'+wr+'%</div></div><div class="ol-st"><div class="l">AVG WIN ÷ LOSS</div><div class="v">'+(ratio?ratio.toFixed(1)+'×':'—')+'</div></div><div class="ol-st"><div class="l">CLOSED</div><div class="v">'+n+'</div></div>';
+    document.getElementById('olRows').innerHTML=d.trades.slice(0,5).map(function(t){var up=t.pnl>0;return '<tr><td>'+_olMon(t.closed)+'</td><td class="s">'+String(t.sym).replace(/[^A-Z0-9.]/gi,'')+'</td><td>'+(t.tf==='4H'?'4H':'Daily')+'</td><td>'+_olDays(t.opened,t.closed)+'</td><td class="'+(up?'up':'dn')+'">'+(t.ret_pct>=0?'+':'')+t.ret_pct.toFixed(1)+'%</td><td class="'+(up?'up':'dn')+'">'+_olUsd(t.pnl)+'</td></tr>';}).join('');
+    document.getElementById('olFoot').textContent=live?'Live account · every closed trade, wins and losses · updates automatically · past results do not guarantee future results':'Demo account: real-time quotes with simulated fills, no real money · every closed trade, wins and losses · updates automatically';
+    ch.hidden=false;
+  }).catch(function(){ch.hidden=true;});
+  clearTimeout(_olTimer);_olTimer=setTimeout(function(){if(!document.hidden)optLiveLoad();else _olTimer=setTimeout(optLiveLoad,60000);},60000);
+}
 function optChapter(num,kicker,title,sub,id){
   return '<section class="x-chapter" id="'+id+'"><div class="x-wrap"><header class="x-chead"><div class="x-cnum"><span>'+num+'</span></div><div class="x-ctext"><div class="x-kicker">'+kicker+'</div><h2 class="x-h2">'+title+'</h2>'+(sub?'<p class="x-sub">'+sub+'</p>':'')+'</div></header>';
 }
@@ -7735,7 +7758,7 @@ function buildOptions(){
   var h='<div class="x-shell opt-shell">';
   // nav
   h+='<nav class="x-nav opt-nav"><a class="x-brand" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></a>'+
-     '<div class="x-links"><a href="#" data-to="o-how">How it works</a><a href="#" data-to="o-patterns">Patterns</a><a href="#" data-to="o-results">Backtest</a><a href="#" data-to="o-get">What you get</a><a href="#" data-to="o-access">Access</a></div>'+
+     '<div class="x-links"><a href="#" data-to="o-live">Live</a><a href="#" data-to="o-how">How it works</a><a href="#" data-to="o-patterns">Patterns</a><a href="#" data-to="o-results">Backtest</a><a href="#" data-to="o-get">What you get</a><a href="#" data-to="o-access">Access</a></div>'+
      '<div class="x-navbtns"><button class="btn opt-btn-sm" data-apply="1">REQUEST ACCESS</button></div></nav>';
   // hero
   h+='<section class="x-hero opt-hero"><canvas class="opt-hero-canvas" aria-hidden="true"></canvas><div class="x-hero-shade" aria-hidden="true"></div><div class="x-hero-inner"><div class="x-hero-copy">';
@@ -7747,7 +7770,13 @@ function buildOptions(){
   var tkr=tk.map(function(i){return '<span class="x-tk"><b>'+i[0]+'</b><i>'+i[1]+'</i></span>';}).join('<span class="x-tk-sep">◆</span>');
   h+='</div></div><div class="x-ticker opt-ticker"><div class="x-tk-track">'+tkr+'<span class="x-tk-sep">◆</span>'+tkr+'<span class="x-tk-sep">◆</span></div></div></section>';
   // 01 how it works (same animated engine as futures, options colors)
-  h+=optChapter('01','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
+  // 01 live tracker (fills from the bot's public feed; hidden until data arrives)
+  h+='<div id="olChapter" hidden>'+optChapter('01','Tracking · Updates automatically','Watch it trade.<br><em>In real time.</em>','Every trade the software has closed, wins and losses, pulled straight from the bot as it happens.','o-live');
+  h+='<div class="ol-bar" id="olBar" role="button" tabindex="0" aria-expanded="false"><div class="ol-info"><div class="ol-tags"><span class="ol-dot"></span><span class="ol-title" id="olTitle">DEMO ACCOUNT RESULTS</span><span class="ol-tag gold" id="olKind">REAL-TIME QUOTES · SIMULATED FILLS</span></div><div class="ol-head" id="olHead"></div><div class="ol-meta" id="olMeta"></div><div class="ol-hint"><span class="ol-full">CLICK TO SEE THE LAST 5 TRADES</span><span class="ol-short">TAP TO SEE THE LAST 5 TRADES</span></div></div><div class="ol-stats" id="olStats"></div><div class="ol-arrow" id="olArrow">▾</div></div>';
+  h+='<div class="ol-body" id="olBody"><div class="ol-tblwrap"><table class="ol-tbl"><thead><tr><th>Closed</th><th>Symbol</th><th>Chart</th><th>Held</th><th>Return</th><th>P&amp;L</th></tr></thead><tbody id="olRows"></tbody></table></div></div>';
+  h+='<div class="ol-foot" id="olFoot"></div>';
+  h+='</div></section></div>';
+  h+=optChapter('02','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
   var OIC={scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 13l2-3 2 2 2-4"/></svg>',
     grade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
     buy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M4 7l5 6 4-3 7 6"/><circle cx="13" cy="10" r="1.6" fill="currentColor"/></svg>',
@@ -7761,7 +7790,7 @@ function buildOptions(){
   h+='</div><p class="x-eng-note">Watch every decision live on <span class="x-eng-ms">your own dashboard</span></p></div>';
   h+='</div></section>';
   // 02 patterns
-  h+=optChapter('02','The setups','Four patterns.<br><em>One rule.</em>','Every setup is bought at support, before the breakout. Each pattern has its own stop and exit.','o-patterns');
+  h+=optChapter('03','The setups','Four patterns.<br><em>One rule.</em>','Every setup is bought at support, before the breakout. Each pattern has its own stop and exit.','o-patterns');
   h+='<div class="opt-pats">';
   [['Bull Flag','Continuation','A sharp move up, the pole, followed by a tight channel that drifts slightly lower, like a flag on a pole.',
     'M10 100 L60 20 L75 38 L85 30 L100 48 L110 40 L125 58 L145 40 L158 46 L192 8','M55 18 L140 52','M65 34 L140 64',125,58,['Buy · lower rail','Exit · dynamic']],
@@ -7775,7 +7804,7 @@ function buildOptions(){
       '<div class="opt-pat-k">'+p[1]+'</div><div class="opt-card-t">'+p[0]+'</div><div class="opt-card-d">'+p[2]+'</div></div>';});
   h+='</div></div></section>';
   // 03 results
-  h+=optChapter('03','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily and 4-hour setup since November 2022, run through the same rules the software uses today.','o-results');
+  h+=optChapter('04','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily and 4-hour setup since November 2022, run through the same rules the software uses today.','o-results');
   h+='<div class="opt-stats"><div class="opt-stat"><div class="l">4-yr simulated P&amp;L</div><div class="v g" data-cu="898915" data-f="usd">$898,915</div><div class="s">Nov 2022 — Dec 2026 · $1,000 per trade</div></div><div class="opt-stat"><div class="l">Avg win vs avg loss</div><div class="v" data-cu="8.4" data-f="x">8.4×</div><div class="s">723 total trades</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v" data-cu="3.49" data-f="pf">3.49</div><div class="s">Gross profit / gross loss</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r" data-cu="27.6" data-f="dd">-$27.6K</div><div class="s">Peak-to-trough across 49 months</div></div></div>';
   h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Avg win ÷ avg loss</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
   [['Ascending Triangle · 4H',148,'11.9×','$372,714','6.8'],['Bull Pennant Breakout · 4H',320,'9.3×','$363,009','3.4'],['Bull Flag · Daily',255,'5.3×','$163,192','2.2']].forEach(function(r){
@@ -7784,7 +7813,7 @@ function buildOptions(){
   h+='<div class="opt-warn"><b>⚠ SIMULATED PERFORMANCE</b>Results shown are simulated/backtested, not actual trading. Past performance is not indicative of future results. Options trading involves substantial risk of loss.</div>';
   h+='</div></section>';
   // 04 what you get (open list + promise)
-  h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','Automated options trading software you install on your own server: a TradingView pattern scanner, a call-options bot and a live dashboard.','o-get');
+  h+=optChapter('05','What you get','Everything to run it.<br><em>Nothing we control.</em>','Automated options trading software you install on your own server: a TradingView pattern scanner, a call-options bot and a live dashboard.','o-get');
   h+='<div class="opt-get2"><div class="og-list">';
   [['Screener','All four patterns, graded and alerted on your own TradingView.'],['Options bot','Fully automatic, running on your own cloud server.'],['Dashboard','Live positions, P&amp;L and one-click close.'],['Practice mode','Watch it trade on paper before you ever go live.'],['One-on-one setup','We walk you through every step and stay on to keep it running.']].forEach(function(r,i){
     h+='<div class="og-row"><div class="og-n">0'+(i+1)+'</div><div><b>'+r[0]+'.</b> '+r[1]+'</div></div>';});
@@ -7800,7 +7829,7 @@ function buildOptions(){
   // footer
   h+='<footer class="x-foot opt-foot"><div class="x-foot-mark"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></div><div class="footer" style="padding:32px 40px 48px"><div style="max-width:760px;margin:0 auto;text-align:center"><p style="font-family:var(--mono);font-size:10px;color:var(--gold);line-height:1.9;margin-bottom:14px;text-transform:uppercase;letter-spacing:.8px">⚠ Hypothetical results · Not indicative of future results · Trading options involves substantial risk of loss</p><p style="font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.9;margin:0">Self-directed software · NQ Alpha never has access to your accounts or funds</p></div></div></footer>';
   h+='</div>';
-  var pg=document.getElementById('optionsPage');pg.classList.add('x-home','opt-home');pg.innerHTML=h;
+  var pg=document.getElementById('optionsPage');pg.classList.add('x-home','opt-home');pg.innerHTML=h;try{optLiveLoad();}catch(e){}
   (function(){var box=pg.querySelector('.opt-stats');if(!box)return;var els=[].slice.call(box.querySelectorAll('[data-cu]'));
     function fmt(el,v){var f=el.getAttribute('data-f');return f==='usd'?'$'+Math.round(v).toLocaleString():f==='x'?v.toFixed(1)+'×':f==='pf'?v.toFixed(2):'-$'+v.toFixed(1)+'K';}
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window))return;
