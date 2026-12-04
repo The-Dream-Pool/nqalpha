@@ -1353,7 +1353,7 @@ html.has-bb body{padding-top:0}
 .opt-stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:#7F939D}
 .opt-stat .v{font-family:'Archivo',sans-serif;font-stretch:104%;font-weight:800;font-size:clamp(20px,1.8vw,26px);color:#F2F6F8;margin:10px 0 6px;letter-spacing:-.02em}
 .opt-stat .v.g,.opt-tbl .g{color:var(--opt)}.opt-stat .v.r{color:#FF6680}
-.opt-stat .s{font-size:12px;color:#7F939D}
+.opt-stat .s{font-family:var(--mono);font-size:10px;line-height:1.5;color:#7F939D}
 .opt-tblwrap{overflow-x:auto}
 .opt-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px}
 .opt-tbl th{text-align:left;font-weight:500;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#7F939D;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -1672,7 +1672,7 @@ function showPage(id,fromHistory){document.querySelectorAll('.page').forEach(fun
   try{ if(!fromHistory){ if(id==='homePage'){ history.replaceState({page:'homePage'},'',location.pathname); } else { history.pushState({page:id},'',location.pathname+'#'+id.replace('Page','')); } } }catch(e){}
 }
 function syncLoginLock(){var p=document.querySelector('.page.active');var isLogin=!!(p&&p.querySelector(':scope > .login-wrap'));document.documentElement.classList.toggle('lock-scroll',isLogin);document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('login-mode',x===p&&isLogin);});fitLoginBox();}
-function fitLoginBox(){var box=document.querySelector('.page.active.login-mode .login-box');if(!box)return;if(box.closest('#optApplyPage')&&window.OA_MODE==='scroll'&&innerWidth<=760){box.style.transform='';document.documentElement.classList.add('oa-scroll');return;}document.documentElement.classList.remove('oa-scroll');box.style.transform='';var avail=(window.visualViewport?window.visualViewport.height:window.innerHeight)-24;var need=box.getBoundingClientRect().height;var k=need>avail?Math.max(.6,avail/need):1;box.style.transform=k<1?'scale('+k.toFixed(3)+')':'';}
+function fitLoginBox(){var box=document.querySelector('.page.active.login-mode .login-box');if(!box)return;if(box.closest('#optApplyPage')&&window.OA_MODE==='scroll'&&innerWidth<=760){box.style.transform='';document.documentElement.classList.add('oa-scroll');return;}if(box.closest('#optApplyPage')&&innerWidth<=760){var H=document.documentElement,wr=box.parentNode,av=(window.visualViewport?window.visualViewport.height:innerHeight)-32;var ch=function(){var k=[].filter.call(wr.children,function(x){return x.offsetHeight>0;});return k.length?k[k.length-1].getBoundingClientRect().bottom-k[0].getBoundingClientRect().top:0;};box.style.transform='';H.classList.remove('oa-compact','oa-mid');if(ch()>av){H.classList.add('oa-mid');if(ch()>av){H.classList.remove('oa-mid');H.classList.add('oa-compact');}}var nd=box.getBoundingClientRect().height,tot=ch();if(tot>av){var kk=Math.max(.6,1-(tot-av)/nd);box.style.transform='scale('+kk.toFixed(3)+')';}return;}document.documentElement.classList.remove('oa-scroll');box.style.transform='';var avail=(window.visualViewport?window.visualViewport.height:window.innerHeight)-24;var need=box.getBoundingClientRect().height;var k=need>avail?Math.max(.6,avail/need):1;box.style.transform=k<1?'scale('+k.toFixed(3)+')':'';}
 window.addEventListener('resize',fitLoginBox);if(window.visualViewport)window.visualViewport.addEventListener('resize',fitLoginBox);
 document.addEventListener('touchmove',function(e){if(document.documentElement.classList.contains('lock-scroll')&&!e.target.closest('input,textarea,select')&&!(document.documentElement.classList.contains('oa-scroll')&&e.target.closest('#optApplyPage')))e.preventDefault();},{passive:false});
 document.addEventListener('wheel',function(e){if(document.documentElement.classList.contains('lock-scroll')&&!(document.documentElement.classList.contains('oa-scroll')&&e.target.closest('#optApplyPage')))e.preventDefault();},{passive:false});
@@ -7619,7 +7619,7 @@ new MutationObserver(run).observe(ap,{childList:true,subtree:true});run();})();
 var OPT_PRICE='$2,500', OPT_FOUNDING='$1,250', OPT_FOUNDING_N=10;   // founding price for the first OPT_FOUNDING_N licenses (set OPT_FOUNDING='' to end it)
 var OPT_TOS_URL='';   // paste the Terms of Service link here when it's ready
 var OPT_LEAD_URL='https://flagtrader-production.up.railway.app/lead';
-window.OA_MODE=window.OA_MODE||'compact';if(window.OA_MODE==='compact')document.documentElement.classList.add('oa-compact');
+window.OA_MODE=window.OA_MODE||'fit';
 function pickRegInt(v){var h=document.getElementById('regInterest');if(h)h.value=v;[].forEach.call(document.querySelectorAll('.reg-int'),function(b){var on=b.getAttribute('data-v')===v;b.style.borderColor=on?'var(--green)':'var(--bd)';b.style.background=on?'rgba(0,232,162,.08)':'transparent';b.style.color=on?'var(--green)':'var(--muted)';});}
 /* futures home -> options cross-sell (additive; futures copy untouched) */
 (function(){
@@ -7633,6 +7633,7 @@ function pickRegInt(v){var h=document.getElementById('regInterest');if(h)h.value
   '.xs-fine{grid-column:1/-1;font:400 10.5px var(--mono);color:var(--muted);letter-spacing:.4px;margin-top:-8px}'+
   '@media(max-width:760px){.xs-card{grid-template-columns:1fr;padding:26px 18px}.xs-stats{grid-template-columns:1fr 1fr 1fr}.xs-btns button{flex:1;font-size:13px;padding:13px 12px}.xs-l{display:none}.xs-s2{display:inline!important}}.xs-s2{display:none}';
   css+='html.oa-scroll #optApplyPage.login-mode{overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}html.oa-scroll #optApplyPage .login-wrap{height:auto;min-height:100%;overflow:visible;touch-action:pan-y;padding-top:18px;padding-bottom:40px}';
+  css+='@media(max-width:760px){html.oa-mid #optApplyPage .field{margin-bottom:10px}html.oa-mid #optApplyPage .field input,html.oa-mid #optApplyPage .field select{padding-top:10px!important;padding-bottom:10px!important}html.oa-mid #optApplyPage .oa-int-b{padding:10px 6px}html.oa-mid #optApplyPage .opt-ap-note{margin-bottom:12px}}';
   css+='@media(max-width:760px){html.oa-compact #optApplyPage .opt-ap-note{padding:9px 12px;margin-bottom:12px;font-size:10px}html.oa-compact #optApplyPage .field{margin-bottom:8px}html.oa-compact #optApplyPage .field label{font-size:9px;margin-bottom:4px}html.oa-compact #optApplyPage .field input,html.oa-compact #optApplyPage .field select{padding-top:9px!important;padding-bottom:9px!important}html.oa-compact #optApplyPage .field textarea{height:40px;padding-top:9px}html.oa-compact #optApplyPage .oa-int-b{padding:9px 6px}html.oa-compact #optApplyPage .login-submit{padding-top:12px!important;padding-bottom:12px!important}html.oa-compact #optApplyPage .login-box{padding-top:18px!important;padding-bottom:16px!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function goOpt(apply){if(location.protocol==='file:'){try{if(apply){buildOptions();goOptApply();}else goOptions();}catch(e){}return;}location.href='/options/'+(apply?'#optApply':'');}
@@ -7684,7 +7685,7 @@ function optSubmit(e){
   }).catch(function(){btn.disabled=false;btn.textContent='Submit Application';msg.textContent='Something went wrong. Please try again in a minute.';msg.className='opt-form-msg err';});
   return false;
 }
-function goOptApply(){buildOptApply();showPage('optApplyPage');setTimeout(function(){try{fitLoginBox();}catch(e){}},40);}
+function goOptApply(){buildOptApply();showPage('optApplyPage');[40,350,1200].forEach(function(d){setTimeout(function(){try{fitLoginBox();}catch(e){}},d);});try{document.fonts&&document.fonts.ready.then(function(){try{fitLoginBox();}catch(e){}});}catch(e){}}
 function buildOptApply(){
   var sel='style="width:100%"';
   var h='<div class="login-wrap opt-apply"><div class="login-box">';
@@ -7759,7 +7760,7 @@ function buildOptions(){
   h+='</div></div></section>';
   // 03 results
   h+=optChapter('03','Backtest · Hypothetical','Real setups.<br><em>Real rules.</em>','Every daily and 4-hour setup since November 2022, run through the same rules the software uses today.','o-results');
-  h+='<div class="opt-stats"><div class="opt-stat"><div class="l">Hypothetical net</div><div class="v g">$898,915</div><div class="s">723 trades · $1,000 each</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v">3.49</div><div class="s">gross wins ÷ gross losses</div></div><div class="opt-stat"><div class="l">Avg win vs avg loss</div><div class="v">8.4×</div><div class="s">$5,912 avg win · $707 avg loss</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r">−$27,554</div><div class="s">peak to trough</div></div></div>';
+  h+='<div class="opt-stats"><div class="opt-stat"><div class="l">4-yr simulated P&amp;L</div><div class="v g" data-cu="898915" data-f="usd">$898,915</div><div class="s">Nov 2022 — Dec 2026 · $1,000 per trade</div></div><div class="opt-stat"><div class="l">Avg win vs avg loss</div><div class="v" data-cu="8.4" data-f="x">8.4×</div><div class="s">723 total trades</div></div><div class="opt-stat"><div class="l">Profit factor</div><div class="v" data-cu="3.49" data-f="pf">3.49</div><div class="s">Gross profit / gross loss</div></div><div class="opt-stat"><div class="l">Max drawdown</div><div class="v r" data-cu="27.6" data-f="dd">-$27.6K</div><div class="s">Peak-to-trough across 49 months</div></div></div>';
   h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Avg win ÷ avg loss</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
   [['Ascending Triangle · 4H',148,'11.9×','$372,714','6.8'],['Bull Pennant Breakout · 4H',320,'9.3×','$363,009','3.4'],['Bull Flag · Daily',255,'5.3×','$163,192','2.2']].forEach(function(r){
     h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="g">'+r[3]+'</td><td>'+r[4]+'</td></tr>';});
@@ -7784,6 +7785,13 @@ function buildOptions(){
   h+='<footer class="x-foot opt-foot"><div class="x-foot-mark"><span class="logo-dot"></span><span class="x-word">NQ ALPHA</span><span class="opt-word-sub">OPTIONS</span></div><p>⚠ Hypothetical results · Not indicative of future results · Options involve substantial risk, including loss of the entire premium.</p><p class="m">NQ Alpha Options is self-directed software. NQ Alpha LLC is not a broker-dealer or investment adviser, does not provide personalized investment advice and never has access to customer accounts or funds.</p></footer>';
   h+='</div>';
   var pg=document.getElementById('optionsPage');pg.classList.add('x-home','opt-home');pg.innerHTML=h;
+  (function(){var box=pg.querySelector('.opt-stats');if(!box)return;var els=[].slice.call(box.querySelectorAll('[data-cu]'));
+    function fmt(el,v){var f=el.getAttribute('data-f');return f==='usd'?'$'+Math.round(v).toLocaleString():f==='x'?v.toFixed(1)+'×':f==='pf'?v.toFixed(2):'-$'+v.toFixed(1)+'K';}
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window))return;
+    els.forEach(function(el){el.textContent=fmt(el,0);});
+    var io=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting;}))return;io.disconnect();var dur=1200,s0=performance.now();
+      (function tick(now){var t=Math.min((now-s0)/dur,1),e=1-Math.pow(1-t,3);els.forEach(function(el){el.textContent=fmt(el,parseFloat(el.getAttribute('data-cu'))*e);});if(t<1)requestAnimationFrame(tick);})(s0);},{threshold:.35});
+    io.observe(box);})();
   [].forEach.call(pg.querySelectorAll('[data-to]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('data-to'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
   [].forEach.call(pg.querySelectorAll('[data-apply]'),function(b){b.addEventListener('click',function(e){e.preventDefault();goOptApply();});});
   var nav=pg.querySelector('.opt-nav');addEventListener('scroll',function(){if(pg.classList.contains('active'))nav.classList.toggle('x-scrolled',scrollY>30);},{passive:true});
