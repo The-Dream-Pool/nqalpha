@@ -1348,7 +1348,7 @@ html.has-bb body{padding-top:0}
 .opt-card-t{font-family:'Archivo','Outfit',sans-serif;font-stretch:104%;font-weight:800;font-size:19px;color:#F2F6F8;margin-bottom:10px;letter-spacing:-.01em}
 .opt-card-d{font-size:14px;line-height:1.7;color:#8FA3AC}
 .opt-pat-svg{width:72px;height:64px;margin-bottom:14px}.opt-pat-svg .pp{fill:none;stroke:var(--opt);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.opt-pat-svg .ps{fill:none;stroke:rgba(63,233,196,.65);stroke-width:1.4;stroke-dasharray:3 3}
-.opt-warn{margin:18px 0 0;border-radius:12px;border:1px solid rgba(240,192,64,.25);background:rgba(240,192,64,.05);padding:12px 16px;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:#C9D6DC}.opt-warn b{color:#F0C040}
+.opt-warn{margin:18px 0 0;border-radius:12px;border:1px solid rgba(240,192,64,.25);background:rgba(240,192,64,.05);padding:18px 22px;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:#C9D6DC}.opt-warn b{display:block;color:#F0C040;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
 .opt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .opt-stat{border-radius:18px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(165deg,rgba(16,26,20,.72),rgba(5,9,8,.62));padding:22px}
 .opt-stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:#7F939D}
@@ -7733,7 +7733,7 @@ function buildOptions(){
   h+='<div class="x-eyebrow opt-eyebrow">OPTIONS AUTOMATION · LIMITED LICENSES</div>';
   h+='<h1 class="x-h1">Pattern<br class="opt-mbr"> Spotted.<span>Automated Execution.</span></h1>';
   h+='<p class="x-lede">Most traders buy the breakout. This buys before it, getting you in at a better price with more room to profit. It scans your watchlist, grades every setup and buys calls at support, automatically. You own the software, you control the account, and we never touch either.</p>';
-  h+='<div class="x-ctas"><button class="btn-opt" data-apply="1">Request Access</button><button class="btn-ghost" data-to="o-how">How it works ↓</button></div>';
+  h+='<div class="x-ctas"><button class="btn-opt" data-apply="1">Request Access</button><button class="btn-ghost" data-to="o-results">View Performance ↓</button></div>';
   var tk=[['4','Bullish patterns'],['Daily + 4H','Charts'],['A–D','Setup grades'],['$898,915','Hypothetical backtest net · Simulated'],['3.49','Profit factor · Simulated'],['1-on-1','Setup call'],['Practice mode','Before you go live'],['Your server','Your keys · Your money']];
   var tkr=tk.map(function(i){return '<span class="x-tk"><b>'+i[0]+'</b><i>'+i[1]+'</i></span>';}).join('<span class="x-tk-sep">◆</span>');
   h+='</div></div><div class="x-ticker opt-ticker"><div class="x-tk-track">'+tkr+'<span class="x-tk-sep">◆</span>'+tkr+'<span class="x-tk-sep">◆</span></div></div></section>';
@@ -7771,8 +7771,8 @@ function buildOptions(){
   h+='<div class="opt-card opt-tblwrap"><table class="opt-tbl"><thead><tr><th>Pattern</th><th>Trades</th><th>Avg win ÷ avg loss</th><th>Net (hypothetical)</th><th>Profit factor</th></tr></thead><tbody>';
   [['Ascending Triangle · 4H',148,'11.9×','$372,714','6.8'],['Bull Pennant Breakout · 4H',320,'9.3×','$363,009','3.4'],['Bull Flag · Daily',255,'5.3×','$163,192','2.2']].forEach(function(r){
     h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="g">'+r[3]+'</td><td>'+r[4]+'</td></tr>';});
-  h+='</tbody></table><div class="opt-note">Losses are small and capped; a minority of big winners produce most of the profit. Expect losing streaks.</div></div>';
-  h+='<div class="opt-warn"><b>⚠ HYPOTHETICAL RESULTS.</b> Option prices are modeled estimates (Black-Scholes from each stock’s recent volatility, 3% slippage each way), not actual fills. Daily and 4-hour setups, Nov 2022 – Dec 2026, $1,000 per trade, up to 25 open positions (15 four-hour, 10 daily). Simulated results do not guarantee future results.</div>';
+  h+='</tbody></table><div class="opt-note">The software also trades daily pennants, wedges and triangles.</div></div>';
+  h+='<div class="opt-warn"><b>⚠ SIMULATED PERFORMANCE</b>Results shown are simulated/backtested, not actual trading. Past performance is not indicative of future results. Options trading involves substantial risk of loss.</div>';
   h+='</div></section>';
   // 04 what you get (open list + promise)
   h+=optChapter('04','What you get','Everything to run it.<br><em>Nothing we control.</em>','Automated options trading software you install on your own server: a TradingView pattern scanner, a call-options bot and a live dashboard.','o-get');
