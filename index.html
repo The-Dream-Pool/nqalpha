@@ -1535,6 +1535,14 @@ html.opt-on #x-bg,html.opt-ap #x-bg{filter:hue-rotate(-48deg) saturate(1.35) bri
 
 
 
+#optionsPage .x-chapter{position:relative;z-index:2}
+#homePage .x-chapter{position:relative;z-index:2}
+#homePage .x-foot::before{display:none!important}
+#homePage .x-foot{background:linear-gradient(180deg,rgba(2,3,3,0) 0,rgba(2,3,3,.55) 60px,#020303 140px)!important}
+@media(max-width:640px){#homePage .x-foot{background:linear-gradient(180deg,rgba(2,3,3,0) 0,rgba(2,3,3,.6) 40px,#020303 90px)!important}}
+#optionsPage .opt-foot::before{display:none!important}
+#optionsPage .opt-foot{background:linear-gradient(180deg,rgba(2,3,3,0) 0,rgba(2,3,3,.55) 60px,#020303 140px)!important}
+@media(max-width:640px){#optionsPage .opt-foot{background:linear-gradient(180deg,rgba(2,3,3,0) 0,rgba(2,3,3,.6) 40px,#020303 90px)!important}}
 @media(max-width:640px){.opt-hero .x-ctas{width:100%;max-width:356px;margin-left:auto;margin-right:auto}}
 .opt-agree{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:12px;color:var(--text);line-height:1.6;margin:2px 0 16px}
 .opt-agree input{margin-top:3px;width:16px;height:16px;accent-color:#9BD94F;flex-shrink:0;cursor:pointer}
@@ -7739,7 +7747,6 @@ function optLiveLoad(){var ch=document.getElementById('olChapter');if(!ch)return
     document.getElementById('olMeta').textContent='$1,000 PER TRADE · CALL OPTIONS · 4H + DAILY · BEST TRADE +'+Math.round(S.best_pct||0)+'%';
     document.getElementById('olStats').innerHTML='<div class="ol-st"><div class="l">NET P&amp;L</div><div class="v '+(net>=0?'up':'dn')+'">'+_olUsd(net)+'</div></div><div class="ol-st"><div class="l">WIN RATE</div><div class="v">'+wr+'%</div></div><div class="ol-st"><div class="l">AVG WIN ÷ LOSS</div><div class="v">'+(ratio?ratio.toFixed(1)+'×':'—')+'</div></div><div class="ol-st"><div class="l">CLOSED</div><div class="v">'+n+'</div></div>';
     document.getElementById('olRows').innerHTML=d.trades.slice(0,5).map(function(t){var up=t.pnl>0;return '<tr><td>'+_olMon(t.closed)+'</td><td class="s">'+String(t.sym).replace(/[^A-Z0-9.]/gi,'')+'</td><td>'+(t.tf==='4H'?'4H':'Daily')+'</td><td>'+_olDays(t.opened,t.closed)+'</td><td class="'+(up?'up':'dn')+'">'+(t.ret_pct>=0?'+':'')+t.ret_pct.toFixed(1)+'%</td><td class="'+(up?'up':'dn')+'">'+_olUsd(t.pnl)+'</td></tr>';}).join('');
-    document.getElementById('olFoot').textContent=live?'Live account · every closed trade, wins and losses · updates automatically · past results do not guarantee future results':'Demo account: real-time quotes with simulated fills, no real money · every closed trade, wins and losses · updates automatically';
     ch.hidden=false;
   }).catch(function(){ch.hidden=true;});
   clearTimeout(_olTimer);_olTimer=setTimeout(function(){if(!document.hidden)optLiveLoad();else _olTimer=setTimeout(optLiveLoad,60000);},60000);
@@ -7767,7 +7774,6 @@ function buildOptions(){
   h+='<div id="olChapter" hidden>'+optChapter('01','Tracking · Updates automatically','Watch it trade.<br><em>In real time.</em>','Every trade the software has closed, wins and losses, pulled straight from the bot as it happens.','o-live');
   h+='<div class="ol-bar" id="olBar" role="button" tabindex="0" aria-expanded="false"><div class="ol-info"><div class="ol-tags"><span class="ol-dot"></span><span class="ol-title" id="olTitle">DEMO ACCOUNT RESULTS</span><span class="ol-tag gold" id="olKind">REAL-TIME QUOTES · SIMULATED FILLS</span></div><div class="ol-head" id="olHead"></div><div class="ol-meta" id="olMeta"></div><div class="ol-hint"><span class="ol-full">CLICK TO SEE THE LAST 5 TRADES</span><span class="ol-short">TAP TO SEE THE LAST 5 TRADES</span></div></div><div class="ol-stats" id="olStats"></div><div class="ol-arrow" id="olArrow">▾</div></div>';
   h+='<div class="ol-body" id="olBody"><div class="ol-tblwrap"><table class="ol-tbl"><thead><tr><th>Closed</th><th>Symbol</th><th>Chart</th><th>Held</th><th>Return</th><th>P&amp;L</th></tr></thead><tbody id="olRows"></tbody></table></div></div>';
-  h+='<div class="ol-foot" id="olFoot"></div>';
   h+='</div></section></div>';
   h+=optChapter('02','How it works','From pattern<br><em>to position.</em>','Four steps, fully automatic once it’s set up. You can watch every decision on your own dashboard.','o-how');
   var OIC={scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 13l2-3 2 2 2-4"/></svg>',
