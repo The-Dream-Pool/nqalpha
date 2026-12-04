@@ -3281,7 +3281,7 @@ if(profile.account_mode==='prop'&&profile.is_approved&&dashTab!=='settings'){var
 if(!profile.is_approved && dashTab!=='settings' && dashTab!=='city'){
 
 // ── MEMBER VAULT GATE (once per session) ──
-var _vaultSeen=false;try{_vaultSeen=sessionStorage.getItem('nqaVault')==='1';}catch(e){}
+var _vaultSeen=true; // vault gate removed after application (Dec 3)
 if(!_vaultSeen){
   try{sessionStorage.setItem('nqaVault','1');}catch(e){}
   var vg='<div id="vaultGate"><div class="vg-wrap" style="display:flex;flex-direction:column;align-items:center">';
